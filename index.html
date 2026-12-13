@@ -139,7 +139,10 @@ html:not(.opened) .pill{background:rgba(60,10,25,.35);border-color:rgba(233,207,
 
 .st{--dx:40px;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:calc(var(--top) + var(--W)*.63 + 40px) 22px max(26px,env(safe-area-inset-bottom));
   opacity:0;visibility:hidden;transform:translateX(var(--dx));transition:opacity .6s var(--o),transform .8s var(--o),visibility 0s .8s}
-.st[data-s=scratch]{padding-top:64px}
+.st[data-s=scratch]{padding-top:64px;transform:none}
+.st[data-s=scratch].on{transition:none}
+.st[data-s=scratch].on>:not(.scr){animation:tin .7s var(--o) .5s both}
+.flown .be .lt{opacity:0}
 .st[data-s=q3]{justify-content:flex-start;padding-top:calc(var(--top) + var(--W)*.63 + 46px)}
 .up{width:14px;height:14px;border-top:1.5px solid var(--goldL);border-left:1.5px solid var(--goldL);transform:rotate(45deg);margin-bottom:4px;animation:up 1.4s ease-in-out infinite}
 @keyframes up{0%,100%{translate:0 4px;opacity:.5}50%{translate:0 -4px;opacity:1}}
@@ -510,7 +513,7 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
 
   <section class="st" data-s="q1">
     <p class="kick"><span class="en">Riddle one</span><span class="ar">اللغز الأول</span></p>
-    <h2><span class="en">Good news or bad news?</span><span class="ar">خبر حلو ولا وحش؟</span></h2>
+    <h2><span class="en">Do you think the secret is good news or bad?</span><span class="ar">تفتكر السر خبر حلو ولا وحش؟</span></h2>
     <div class="choices" data-q="q1">
       <button class="ch" type="button" data-ok style="--i:0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.8C1.6 7.8 3.6 4.5 7 4.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.4 0 5.4 3.3 4 6.7C19 15.7 12 20 12 20z"/></svg><b><span class="en">Good news</span><span class="ar">خبر حلو</span></b></button>
       <button class="ch" type="button" data-no style="--i:1"><svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .4-8A5 5 0 0 1 17 8.6 3.2 3.2 0 0 1 17 15z"/><path d="M9 18l-.8 2.4M13 18l-.8 2.4M17 18l-.8 2.4"/></svg><b><span class="en">Bad news</span><span class="ar">خبر وحش</span></b></button>
@@ -520,7 +523,7 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
 
   <section class="st" data-s="q2">
     <p class="kick"><span class="en">Riddle two</span><span class="ar">اللغز التاني</span></p>
-    <h2><span class="en">What's the occasion?</span><span class="ar">المناسبة إيه؟</span></h2>
+    <h2><span class="en">What do you think the occasion is?</span><span class="ar">تفتكر المناسبة إيه؟</span></h2>
     <div class="choices" data-q="q2">
       <button class="ch" type="button" data-no style="--i:0"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 16.2c2.3 1.2 2.6-.9 4.7 0s2.4.9 4.6 0 2.4.9 4.7 0M12 13v-3"/><path d="M12 7.6c-1.1-.9-.4-2.4 0-3.1.4.7 1.1 2.2 0 3.1z"/></svg><b><span class="en">A birthday</span><span class="ar">عيد ميلاد</span></b></button>
       <button class="ch" type="button" data-ok style="--i:1"><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="5"/><circle cx="15" cy="15" r="5"/><path d="M13.3 7.4L15 5l1.7 2.4L15 9.6z"/></svg><b><span class="en">A wedding</span><span class="ar">فرح</span></b></button>
@@ -840,10 +843,10 @@ const game = $('#game'), benv = $('#benv'), ORDER = ['intro', 'q1', 'q2', 'q3', 
     <path d="M0 0H320V206Q320 214 312 214H8Q0 214 0 206Z" fill="url(#liner)"/>
     <g class="fo"><path d="M0 0H320L174-108Q160-118 146-108Z" fill="url(#liner)" stroke="#c29b57" stroke-width="1.4" stroke-linejoin="round"/></g>
     <g class="lt">
-      <rect x="22" y="12" width="276" height="190" rx="3" fill="#fffdf8" stroke="#c29b57" stroke-width="1.2"/>
-      <rect x="30" y="20" width="260" height="174" rx="2" fill="url(#damask)" opacity=".5" stroke="#c29b57" stroke-width=".5"/>
-      <use href="#flour" x="95" y="28" width="130" height="14" color="#c29b57"/>
-      <path d="M160 72c-5-5-11-2-9 3l9 8 9-8c2-5-4-8-9-3z" fill="#8a2e47"/>
+      <rect x="25" y="16" width="270" height="180" rx="12" fill="url(#gold)" stroke="#8a6320" stroke-width="1"/>
+      <rect x="33" y="24" width="254" height="164" rx="4" fill="none" stroke="rgba(110,70,15,.45)" stroke-width="1"/>
+      <text class="ar" x="160" y="114" text-anchor="middle" font-family="El Messiri,sans-serif" font-weight="700" font-size="19" fill="rgba(90,50,10,.6)">✦  خربشوا هنا  ✦</text>
+      <text class="en" x="160" y="112" text-anchor="middle" font-family="Playfair Display,serif" font-weight="600" font-size="12" fill="rgba(90,50,10,.6)">✦  SCRATCH HERE  ✦</text>
     </g>
     <g clip-path="url(#body)">
       <path d="M0 0L160 112L320 0V214H0Z" fill="url(#paper)"/><path d="M0 0L160 112L320 0V214H0Z" fill="url(#damask)" opacity=".75"/>
@@ -944,14 +947,19 @@ $('#sealBtn').addEventListener('click', () => {
   broke = true; benv.classList.add('broken'); $$('.prog i')[2].classList.add('on');
   hearts(10, '✦', null, true); say('q3', T().q3ok);
   setTimeout(() => { benv.classList.add('open'); game.classList.add('opening'); hearts(12) }, 650);
-  setTimeout(() => go('scratch'), 3300);
+  setTimeout(() => {                       /* the gold card that rose from the envelope flies into place */
+    const a = $('#benv .lt rect').getBoundingClientRect();
+    go('scratch'); benv.classList.add('flown');
+    const b = scr.getBoundingClientRect();
+    if (!reduced && a.width && b.width) scr.animate([{transformOrigin:'0 0', transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width/b.width},${a.height/b.height})`}, {transformOrigin:'0 0', transform:'none'}], {duration:950, easing:'cubic-bezier(.22,.61,.21,1)'});
+  }, 3000);
 });
 
 /* the scratch card */
 const scr = $('#scr'), scv = $('#scv'), sx = scv.getContext('2d');
 let scratched = false, drawing = false, last = null;
 function paintScratch(){
-  const r = scr.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  const r = {width:scr.offsetWidth, height:scr.offsetHeight}, d = Math.min(2, devicePixelRatio || 1);
   if (!r.width) return;
   scv.width = Math.round(r.width*d); scv.height = Math.round(r.height*d); sx.setTransform(d, 0, 0, d, 0, 0);
   sx.globalCompositeOperation = 'source-over';
