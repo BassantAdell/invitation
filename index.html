@@ -20,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%236b1f35'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23d9b46a' stroke-width='1.2'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23f3d79a'%3E%3F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&family=Gulzar&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&family=Gulzar&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <style>
 :root{
   --ivory:#fffbf5;--cream:#f8efe6;--blush:#f4e2de;
@@ -297,7 +297,10 @@ html.opened .orn-h{opacity:1;transform:none;transition-delay:1.3s}
 html.opened .dline{opacity:1;transform:none;transition-delay:1.5s}
 html.opened .tag{opacity:1;transform:none;transition-delay:1.75s}
 html.opened .cue{opacity:1;transform:none;transition-delay:2.4s}
-.names{width:100%;font:italic 500 clamp(64px,min(17vw,13vh),150px)/.98 var(--dsp);margin:16px 0 8px}
+.names{width:100%;font:400 clamp(76px,min(22vw,14vh),160px)/1.2 'Pinyon Script',var(--dsp);margin:16px 0 8px;filter:drop-shadow(0 3px 4px rgba(30,0,10,.35))}
+html[lang=en] .names .m{padding:.06em .3em .14em;margin-bottom:-.12em}
+html[lang=en] .names .amp{font-size:.6em;margin:-.05em 0 -.1em}
+html[lang=en] .names .foil{padding:0 .3em}
 html[lang=ar] .names{font:400 clamp(84px,min(25vw,15vh),170px)/1.5 'Gulzar',var(--arc);filter:drop-shadow(0 3px 4px rgba(30,0,10,.35))}
 .m{display:block;overflow:hidden;padding:.04em .16em .12em}
 .m>span{display:inline-block;transform:translateY(115%);transition:transform 1.6s var(--o)}
