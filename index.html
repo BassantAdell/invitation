@@ -217,8 +217,6 @@ html[lang=ar] .clue{font:400 21px/1.7 var(--ar)}
 .clue i:nth-child(2){animation-delay:.9s}.clue i:nth-child(3){animation-delay:1.8s}
 .st[data-s=q2] .clue i:first-child{animation-delay:.4s}
 @keyframes clu{from{opacity:0;filter:blur(6px);transform:translateY(6px)}}
-.st[data-s=q2]:not(.on) .clue i,.st[data-s=q2]:not(.on) .ch{animation:none;opacity:0}
-.st[data-s=q2] .ch{animation-delay:calc(var(--i)*.08s + 2.6s)}
 .count{display:flex;gap:9px;direction:ltr;margin-top:4px}
 .count i{width:11px;height:11px;transform:rotate(45deg);border:1px solid rgba(233,207,147,.6);transition:background .3s}
 .count i.on{background:var(--goldL);animation:pip .35s var(--b)}
@@ -559,13 +557,12 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
 
   <section class="st" data-s="q2">
     <p class="kick"><span class="en">Riddle two</span><span class="ar">اللغز التاني</span></p>
-    <h2><span class="en">What do you think the news is about?</span><span class="ar">تفتكر الخبر ده عن إيه؟</span></h2>
-    <p class="clue"><span class="en"><i>Two become one..</i> <i>gold on a finger..</i> <i>and cheers at the end</i></span><span class="ar"><i>اتنين هيبقوا واحد..</i> <i>ودهب في الإيد..</i> <i>وزغروطة في الآخر</i></span></p>
+    <h2><span class="en">Who do you think it's from?</span><span class="ar">تفتكر الرسالة دي جاية من مين؟</span></h2>
     <div class="choices" data-q="q2">
-      <button class="ch" type="button" data-no style="--i:0"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 16.2c2.3 1.2 2.6-.9 4.7 0s2.4.9 4.6 0 2.4.9 4.7 0M12 13v-3"/><path d="M12 7.6c-1.1-.9-.4-2.4 0-3.1.4.7 1.1 2.2 0 3.1z"/></svg><b><span class="en">A birthday</span><span class="ar">عيد ميلاد</span></b></button>
-      <button class="ch" type="button" data-ok style="--i:1"><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="5"/><circle cx="15" cy="15" r="5"/><path d="M13.3 7.4L15 5l1.7 2.4L15 9.6z"/></svg><b><span class="en">A wedding</span><span class="ar">فرح</span></b></button>
-      <button class="ch" type="button" data-no style="--i:2"><svg viewBox="0 0 24 24"><path d="M2 9.5L12 5l10 4.5L12 14z"/><path d="M6 11.5v4.2c3.5 2.6 8.5 2.6 12 0v-4.2M22 9.5v5"/></svg><b><span class="en">A graduation</span><span class="ar">تخرّج</span></b></button>
-      <button class="ch" type="button" data-no style="--i:3"><svg viewBox="0 0 24 24"><path d="M21 3.5L3 10.8l7 2.6 2.6 7.1z"/><path d="M10 13.4L21 3.5"/></svg><b><span class="en">A trip</span><span class="ar">سفرية</span></b></button>
+      <button class="ch" type="button" data-no="0" style="--i:0"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg><b><span class="en">The electricity bill</span><span class="ar">فاتورة الكهربا</span></b></button>
+      <button class="ch" type="button" data-ok style="--i:1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.8C1.6 7.8 3.6 4.5 7 4.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.4 0 5.4 3.3 4 6.7C19 15.7 12 20 12 20z"/></svg><b><span class="en">Someone who loves you</span><span class="ar">حد بيحبكم</span></b></button>
+      <button class="ch" type="button" data-no="1" style="--i:2"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8M3 20.5h18"/></svg><b><span class="en">The bank</span><span class="ar">البنك</span></b></button>
+      <button class="ch" type="button" data-no="2" style="--i:3"><svg viewBox="0 0 24 24"><path d="M3 6.5h18v11H3z"/><path d="M3 7l9 6.5L21 7"/><path d="M17.5 2.5l4 4M21.5 2.5l-4 4"/></svg><b><span class="en">Sent by mistake</span><span class="ar">وصلت بالغلط</span></b></button>
     </div>
     <p class="say" aria-live="polite"></p>
   </section>
@@ -747,8 +744,8 @@ const CONFIG = {
       lang: 'العربية', open: 'Open the invitation', sound: 'Sound on or off',
       hey: n => `Hello, ${n}`,
       q1ok: 'Happy news, of course ✦',
-      q2ok: 'A wedding! But whose? 🤫',
-      no2: 'Read the riddle again 😉',
+      q2ok: 'Yes 🤍 but who? That’s the secret 🤫',
+      no2: ['No bills today 😄', 'The bank has nothing to do with it 😄', 'No.. it’s meant just for you 😉'],
       q3ok: 'It’s open ✦',
       no: 'Not quite.. try again',
       more: n => n === 1 ? 'One more!' : `${n} more`,
@@ -763,8 +760,8 @@ const CONFIG = {
       lang: 'English', open: 'افتح الدعوة', sound: 'تشغيل أو إيقاف الصوت',
       hey: n => `أهلًا يا ${n}`,
       q1ok: 'أكيد خبر حلو ✦',
-      q2ok: 'أيوه فرح! بس فرح مين؟ 🤫',
-      no2: 'ركّزوا في اللغز تاني 😉',
+      q2ok: 'صح 🤍 بس مين؟ ده السر 🤫',
+      no2: ['لأ.. مفيش فواتير النهارده 😄', 'لأ.. البنك مالوش دعوة 😄', 'لأ.. دي جاية ليكم انتم بالظبط 😉'],
       q3ok: 'اتفتحت ✦',
       no: 'لأ.. جرّبوا تاني',
       more: n => n === 1 ? 'كمان واحدة!' : `فاضل ${['', '', '٢', '٣', '٤'][n]}`,
@@ -975,7 +972,7 @@ $$('.choices').forEach(box => {
       setTimeout(() => go(next), 1900);
     } else {
       b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
-      say(step, step === 'q2' ? T().no2 : T().no); nudge('nope');
+      say(step, step === 'q2' ? T().no2[+b.dataset.no || 0] : T().no); nudge('nope');
     }
   }));
 });
