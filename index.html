@@ -217,6 +217,17 @@ html[lang=ar] .clue{font:400 21px/1.7 var(--ar)}
 .clue i:nth-child(2){animation-delay:.9s}.clue i:nth-child(3){animation-delay:1.8s}
 .st[data-s=q2] .clue i:first-child{animation-delay:.4s}
 @keyframes clu{from{opacity:0;filter:blur(6px);transform:translateY(6px)}}
+.ch.key{padding:18px 6px}
+.ch.key svg{width:54px;height:54px;stroke-width:1.1}
+.be .pl{transform-box:fill-box;transform-origin:50% 0}
+#game[data-s=q2]:not(:has(.u2)) .be .pl{animation:plsw 2.2s ease-in-out infinite}
+#game[data-s=q2] .be .pl{filter:drop-shadow(0 0 5px rgba(255,236,180,.9))}
+@keyframes plsw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.be .psh{transition:transform .35s var(--b)}
+.u2 .be .psh{transform:translateY(-5px)}
+.u2 .be .pl{animation:pldrop .9s ease-in .4s forwards}
+@keyframes pldrop{to{transform:translateY(80px) rotate(30deg);opacity:0}}
+.be .rh1,.be .rh2{transition-delay:.6s}
 .count{display:flex;gap:9px;direction:ltr;margin-top:4px}
 .count i{width:11px;height:11px;transform:rotate(45deg);border:1px solid rgba(233,207,147,.6);transition:background .3s}
 .count i.on{background:var(--goldL);animation:pip .35s var(--b)}
@@ -557,12 +568,12 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
 
   <section class="st" data-s="q2">
     <p class="kick"><span class="en">Riddle two</span><span class="ar">اللغز التاني</span></p>
-    <h2><span class="en">Who do you think it's from?</span><span class="ar">تفتكر الرسالة دي جاية من مين؟</span></h2>
-    <div class="choices" data-q="q2">
-      <button class="ch" type="button" data-no="0" style="--i:0"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg><b><span class="en">The electricity bill</span><span class="ar">فاتورة الكهربا</span></b></button>
-      <button class="ch" type="button" data-ok style="--i:1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.8C1.6 7.8 3.6 4.5 7 4.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.4 0 5.4 3.3 4 6.7C19 15.7 12 20 12 20z"/></svg><b><span class="en">Someone who loves you</span><span class="ar">حد بيحبكم</span></b></button>
-      <button class="ch" type="button" data-no="1" style="--i:2"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8M3 20.5h18"/></svg><b><span class="en">The bank</span><span class="ar">البنك</span></b></button>
-      <button class="ch" type="button" data-no="2" style="--i:3"><svg viewBox="0 0 24 24"><path d="M3 6.5h18v11H3z"/><path d="M3 7l9 6.5L21 7"/><path d="M17.5 2.5l4 4M21.5 2.5l-4 4"/></svg><b><span class="en">Sent by mistake</span><span class="ar">وصلت بالغلط</span></b></button>
+    <h2><span class="en">Pick the right key</span><span class="ar">اختاروا المفتاح الصح</span></h2>
+    <p class="sub"><span class="en">Look closely at the lock on the envelope</span><span class="ar">بصّوا كويس على القفل اللي على الظرف</span></p>
+    <div class="choices" data-q="q2" style="--cols:3">
+      <button class="ch key" type="button" data-no="0" style="--i:0" aria-label="Star key · مفتاح النجمة"><svg viewBox="0 0 24 24"><path d="M6 7.4l1.4 2.9 3.1.4-2.3 2.1.6 3.1L6 14.4l-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z"/><path d="M10.5 12H22M18.5 12v3.2M21.5 12v2.4"/></svg></button>
+      <button class="ch key" type="button" data-ok style="--i:1" aria-label="Heart key · مفتاح القلب"><svg viewBox="0 0 24 24"><path d="M6 16.2s-4.3-2.7-4.3-5.6c0-1.6 1.2-2.6 2.4-2.6.9 0 1.5.5 1.9 1.1.4-.6 1-1.1 1.9-1.1 1.2 0 2.4 1 2.4 2.6 0 2.9-4.3 5.6-4.3 5.6z"/><path d="M10.5 12H22M18.5 12v3.2M21.5 12v2.4"/></svg></button>
+      <button class="ch key" type="button" data-no="1" style="--i:2" aria-label="Moon key · مفتاح الهلال"><svg viewBox="0 0 24 24"><path d="M8.6 8.1a4.4 4.4 0 1 0 0 7.8 5 5 0 0 1 0-7.8z"/><path d="M10.5 12H22M18.5 12v3.2M21.5 12v2.4"/></svg></button>
     </div>
     <p class="say" aria-live="polite"></p>
   </section>
@@ -744,8 +755,8 @@ const CONFIG = {
       lang: 'العربية', open: 'Open the invitation', sound: 'Sound on or off',
       hey: n => `Hello, ${n}`,
       q1ok: 'Happy news, of course ✦',
-      q2ok: 'Yes 🤍 but who? That’s the secret 🤫',
-      no2: ['No bills today 😄', 'The bank has nothing to do with it 😄', 'No.. it’s meant just for you 😉'],
+      q2ok: 'Unlocked ✦ only the seal is left',
+      no2: ['Not that one.. look at the lock again 😉', 'Close.. but not this one 😉'],
       q3ok: 'It’s open ✦',
       no: 'Not quite.. try again',
       more: n => n === 1 ? 'One more!' : `${n} more`,
@@ -760,8 +771,8 @@ const CONFIG = {
       lang: 'English', open: 'افتح الدعوة', sound: 'تشغيل أو إيقاف الصوت',
       hey: n => `أهلًا يا ${n}`,
       q1ok: 'أكيد خبر حلو ✦',
-      q2ok: 'صح 🤍 بس مين؟ ده السر 🤫',
-      no2: ['لأ.. مفيش فواتير النهارده 😄', 'لأ.. البنك مالوش دعوة 😄', 'لأ.. دي جاية ليكم انتم بالظبط 😉'],
+      q2ok: 'اتفتح ✦ فاضل الختم بس',
+      no2: ['مش ده.. بصّوا على شكل القفل تاني 😉', 'قرّبتوا.. بس مش ده 😉'],
       q3ok: 'اتفتحت ✦',
       no: 'لأ.. جرّبوا تاني',
       more: n => n === 1 ? 'كمان واحدة!' : `فاضل ${['', '', '٢', '٣', '٤'][n]}`,
@@ -893,6 +904,7 @@ const game = $('#game'), benv = $('#benv'), ORDER = ['intro', 'q1', 'q2', 'q3', 
       <path d="M14 4L160 104 306 4" fill="none" stroke="#c29b57" stroke-width=".6" stroke-dasharray="1 3" opacity=".9"/></g>
     <g clip-path="url(#body)"><g class="shine"><rect x="-60" y="-10" width="60" height="240" fill="url(#beam)" transform="skewX(-18)"/></g></g>
     ${ribbon(0, 104, 320, 22, 'rh1')}${ribbon(0, 104, 320, 22, 'rh2')}${ribbon(149, 0, 22, 214, 'rv1')}${ribbon(149, 0, 22, 214, 'rv2')}
+    <g transform="translate(250 104) scale(1.35)"><g class="pl"><path class="psh" d="M-7 9V-1a7 7 0 0 1 14 0v10" fill="none" stroke="#7a5418" stroke-width="3.6" stroke-linecap="round"/><path class="psh" d="M-7 9V-1a7 7 0 0 1 14 0v10" fill="none" stroke="#f3d58a" stroke-width="1.4" stroke-linecap="round"/><rect x="-11.5" y="6" width="23" height="19" rx="3.6" fill="url(#gold)" stroke="#7a5418" stroke-width="1.1"/><path d="M0 21s-4.6-2.8-4.6-5.8c0-1.6 1.1-2.6 2.3-2.6.9 0 1.6.5 2.3 1.2.7-.7 1.4-1.2 2.3-1.2 1.2 0 2.3 1 2.3 2.6 0 3-4.6 5.8-4.6 5.8z" fill="#4a1222"/></g></g>
     <g class="lt lt2">
       <rect x="25" y="16" width="270" height="180" rx="12" fill="url(#gold)" stroke="#8a6320" stroke-width="1"/>
       <rect x="33" y="24" width="254" height="164" rx="4" fill="none" stroke="rgba(110,70,15,.45)" stroke-width="1"/>
