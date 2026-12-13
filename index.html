@@ -86,9 +86,8 @@ html:not(.opened) .pill{background:rgba(60,10,25,.35);border-color:rgba(233,207,
 .drift i.r{width:12px;height:12px;border-radius:50%;border:1px solid var(--goldL)}
 @keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:var(--op,.3)}50%{transform:translate(var(--sx,20px),-55vh) rotate(160deg)}90%{opacity:var(--op,.3)}100%{transform:translate(0,-112vh) rotate(320deg);opacity:0}}
 
-#benv{position:absolute;z-index:2;left:50%;top:calc(var(--top) - var(--W)*.206);width:var(--W);margin-left:calc(var(--W)/-2);pointer-events:none;transition:opacity .8s var(--o),transform 1.1s var(--o),translate 1s var(--o)}
-#benv.open{translate:0 calc(var(--W)*.24)}
-#benv.open~.prog,#game.opening .st[data-s=q3]>:not(.say){opacity:0;transition:opacity .5s}
+#benv{position:absolute;z-index:2;left:50%;top:calc(var(--top) + var(--sy,0px) - var(--W)*.206);width:var(--W);margin-left:calc(var(--W)/-2);pointer-events:none;transition:opacity .8s var(--o),transform 1.1s var(--o),top 1s var(--o)}
+#benv.open~.prog,#game.opening .st[data-s=q3]>:not(.q3b),#game.opening .q3b .count{opacity:0;transition:opacity .5s}
 #game[data-s=q3] .be .sg{scale:1.15}
 #benv .halo{position:absolute;left:-22%;right:-22%;top:4%;bottom:-6%;background:radial-gradient(closest-side,rgba(233,207,147,.26),rgba(233,207,147,0));animation:halo 4.5s ease-in-out infinite}
 @keyframes halo{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
@@ -132,14 +131,14 @@ html:not(.opened) .pill{background:rgba(60,10,25,.35);border-color:rgba(233,207,
 .nope .be{animation:nope .5s}
 @keyframes nope{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 
-.prog{position:absolute;z-index:2;left:0;right:0;top:calc(var(--top) + var(--W)*.63 + 16px);display:flex;justify-content:center;gap:12px;direction:ltr;pointer-events:none;transition:opacity .5s}
+.prog{position:absolute;z-index:2;left:0;right:0;top:calc(var(--top) + var(--sy,0px) + var(--W)*.63 + 16px);display:flex;justify-content:center;gap:12px;direction:ltr;pointer-events:none;transition:opacity .5s,top 1s var(--o)}
 .prog i{width:8px;height:8px;transform:rotate(45deg);border:1px solid rgba(233,207,147,.75);transition:background .4s,box-shadow .4s}
 .prog i.on{background:var(--goldL);box-shadow:0 0 10px rgba(233,207,147,.9);animation:pip .5s var(--b)}
 @keyframes pip{from{scale:.2}to{scale:1}}
 #game[data-s=scratch] .prog,#game[data-s=env] .prog{opacity:0}
-#sealBtn{position:absolute;z-index:4;left:50%;top:calc(var(--top) + var(--W)*.341);width:calc(var(--W)*.34);height:calc(var(--W)*.34);margin:calc(var(--W)*-.17) 0 0 calc(var(--W)*-.17);border-radius:50%;pointer-events:none}
+#sealBtn{position:absolute;z-index:4;left:50%;top:calc(var(--top) + var(--sy,0px) + var(--W)*.341);width:calc(var(--W)*.34);height:calc(var(--W)*.34);margin:calc(var(--W)*-.17) 0 0 calc(var(--W)*-.17);border-radius:50%;pointer-events:none}
 #game[data-s=q3] #sealBtn{pointer-events:auto}
-#sealTip{position:absolute;z-index:4;left:50%;top:calc(var(--top) + var(--W)*.5);transform:translateX(-50%);padding:5px 15px 6px;border-radius:99px;background:linear-gradient(135deg,#f2d488,#c39640);color:#4a1222;font:600 13px var(--dsp);letter-spacing:.04em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s;box-shadow:0 10px 18px -8px rgba(0,0,0,.7)}
+#sealTip{position:absolute;z-index:4;left:50%;top:calc(var(--top) + var(--sy,0px) + var(--W)*.5);transform:translateX(-50%);padding:5px 15px 6px;border-radius:99px;background:linear-gradient(135deg,#f2d488,#c39640);color:#4a1222;font:600 13px var(--dsp);letter-spacing:.04em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s;box-shadow:0 10px 18px -8px rgba(0,0,0,.7)}
 html[lang=ar] #sealTip{font:700 16px var(--ark);letter-spacing:0}
 #sealTip::before{content:'';position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-5.5px;background:#eccb7f;transform:rotate(45deg);z-index:-1}
 #game[data-s=q3] #sealTip{opacity:1;animation:tipb 1.1s ease-in-out infinite}
@@ -153,7 +152,10 @@ html[lang=ar] #sealTip{font:700 16px var(--ark);letter-spacing:0}
 .st[data-s=scratch].on{transition:none}
 .st[data-s=scratch].on>:not(.scr){animation:tin .7s var(--o) .5s both}
 .flown .be .lt{opacity:0}
-.st[data-s=q3]{justify-content:flex-start;padding-top:calc(var(--top) + var(--W)*.63 + 46px)}
+#game[data-s=q3]{--sy:max(0px,calc(50% - var(--W)*.315 - var(--top)))}
+.st[data-s=q3]{justify-content:flex-start;padding-top:calc(var(--top) - 6px)}
+.q3b{position:absolute;left:0;right:0;top:calc(var(--top) + var(--sy,0px) + var(--W)*.63 + 22px);display:flex;flex-direction:column;align-items:center;gap:10px}
+#game[data-s=q3] .prog{opacity:0}
 .up{width:14px;height:14px;border-top:1.5px solid var(--goldL);border-left:1.5px solid var(--goldL);transform:rotate(45deg);margin-bottom:4px;animation:up 1.4s ease-in-out infinite}
 @keyframes up{0%,100%{translate:0 4px;opacity:.5}50%{translate:0 -4px;opacity:1}}
 html[dir=rtl] .st{--dx:-40px}
@@ -209,6 +211,14 @@ html[lang=ar] .ch b{font:600 20px/1.35 var(--ark)}
 @keyframes win{from{transform:scale(.85)}to{transform:none}}
 @keyframes pop{from{transform:scale(.7)}to{transform:none}}
 @keyframes thump{from{transform:scale(.86)}to{transform:scale(1)}}
+.clue{max-width:min(90vw,380px);font:italic 400 17px/1.6 var(--dsp);color:var(--goldL);text-wrap:balance}
+html[lang=ar] .clue{font:400 21px/1.7 var(--ar)}
+.clue i{display:inline-block;font-style:inherit;animation:clu .9s var(--o) both}
+.clue i:nth-child(2){animation-delay:.9s}.clue i:nth-child(3){animation-delay:1.8s}
+.st[data-s=q2] .clue i:first-child{animation-delay:.4s}
+@keyframes clu{from{opacity:0;filter:blur(6px);transform:translateY(6px)}}
+.st[data-s=q2]:not(.on) .clue i,.st[data-s=q2]:not(.on) .ch{animation:none;opacity:0}
+.st[data-s=q2] .ch{animation-delay:calc(var(--i)*.08s + 2.6s)}
 .count{display:flex;gap:9px;direction:ltr;margin-top:4px}
 .count i{width:11px;height:11px;transform:rotate(45deg);border:1px solid rgba(233,207,147,.6);transition:background .3s}
 .count i.on{background:var(--goldL);animation:pip .35s var(--b)}
@@ -258,7 +268,7 @@ html[lang=ar] .ecard .k{font:600 calc(var(--S)*.05) var(--ark);letter-spacing:0}
 .ecard .n .foil{padding:0 .3em}
 html[lang=ar] .ecard .n{font:400 calc(var(--S)*.18)/1.4 'Gulzar',var(--arc);margin:calc(var(--S)*-.015) 0}
 .ecard .w{display:block;font:italic 400 calc(var(--S)*.07)/1 var(--dsp);color:var(--goldL)}
-html[lang=ar] .ecard .w{font:400 calc(var(--S)*.1)/1.2 'Gulzar',var(--arc);margin:calc(var(--S)*-.03) 0 calc(var(--S)*-.045);position:relative;z-index:1}
+html[lang=ar] .ecard .w{font:400 calc(var(--S)*.1)/1.2 'Gulzar',var(--arc);margin:calc(var(--S)*-.03) 0 calc(var(--S)*-.045)}
 html[lang=ar] .ecard .k{margin-bottom:calc(var(--S)*.03)}
 .ecard .d{font:500 calc(var(--S)*.038) var(--dsp);letter-spacing:.35em;color:rgba(255,243,220,.78);margin-top:calc(var(--S)*.035);direction:ltr}
 .pt{position:absolute;inset:0;pointer-events:none}
@@ -450,6 +460,8 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
   .st{padding:44px 24px 20px 52%;gap:6px}
   .st[data-s=scratch]{padding:44px 24px 20px}
   .st[data-s=q3]{justify-content:center;padding-top:44px}
+  #game[data-s=q3]{--sy:0px}
+  .q3b{position:static}
   .st h2,html[lang=ar] .st h2{font-size:clamp(26px,8.5vh,38px)}
   .slot{width:42px;height:50px}.tile{width:44px;height:44px}
   .wh button{height:30px}
@@ -547,7 +559,8 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
 
   <section class="st" data-s="q2">
     <p class="kick"><span class="en">Riddle two</span><span class="ar">اللغز التاني</span></p>
-    <h2><span class="en">What do you think the occasion is?</span><span class="ar">تفتكر المناسبة إيه؟</span></h2>
+    <h2><span class="en">What do you think the news is about?</span><span class="ar">تفتكر الخبر ده عن إيه؟</span></h2>
+    <p class="clue"><span class="en"><i>Two become one..</i> <i>gold on a finger..</i> <i>and cheers at the end</i></span><span class="ar"><i>اتنين هيبقوا واحد..</i> <i>ودهب في الإيد..</i> <i>وزغروطة في الآخر</i></span></p>
     <div class="choices" data-q="q2">
       <button class="ch" type="button" data-no style="--i:0"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 16.2c2.3 1.2 2.6-.9 4.7 0s2.4.9 4.6 0 2.4.9 4.7 0M12 13v-3"/><path d="M12 7.6c-1.1-.9-.4-2.4 0-3.1.4.7 1.1 2.2 0 3.1z"/></svg><b><span class="en">A birthday</span><span class="ar">عيد ميلاد</span></b></button>
       <button class="ch" type="button" data-ok style="--i:1"><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="5"/><circle cx="15" cy="15" r="5"/><path d="M13.3 7.4L15 5l1.7 2.4L15 9.6z"/></svg><b><span class="en">A wedding</span><span class="ar">فرح</span></b></button>
@@ -558,16 +571,15 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
   </section>
 
   <section class="st" data-s="q3">
-    <i class="up" aria-hidden="true"></i>
     <p class="kick"><span class="en">Almost there</span><span class="ar">قرّبتوا خلاص</span></p>
     <h2><span class="en">Break the seal</span><span class="ar">اكسروا الختم</span></h2>
     <p class="sub"><span class="en">Tap the seal on the envelope 5 times</span><span class="ar">دوسوا على الختم اللي على الظرف ٥ مرات</span></p>
-    <div class="count" id="hcount" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="say" aria-live="polite"></p>
+    <div class="q3b"><div class="count" id="hcount" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="say" aria-live="polite"></p></div>
   </section>
 
   <section class="st" data-s="scratch">
-    <p class="kick"><span class="en">This is the very last one! ❤️</span><span class="ar">خلاص.. دي آخر حاجة! ❤️</span></p>
+    <p class="kick"><span class="en">This is the very last one! 🤍</span><span class="ar">خلاص.. دي آخر حاجة! 🤍</span></p>
     <h2><span class="en">Scratch the card</span><span class="ar">خربشوا الكارت</span></h2>
     <p class="hint"><span class="en">Hint: like an old phone top-up card</span><span class="ar">تلميح: زي كروت الشحن زمان</span></p>
     <div class="scr" id="scr">
@@ -735,7 +747,8 @@ const CONFIG = {
       lang: 'العربية', open: 'Open the invitation', sound: 'Sound on or off',
       hey: n => `Hello, ${n}`,
       q1ok: 'Happy news, of course ✦',
-      q2ok: 'Exactly, a wedding ✦',
+      q2ok: 'A wedding! But whose? 🤫',
+      no2: 'Read the riddle again 😉',
       q3ok: 'It’s open ✦',
       no: 'Not quite.. try again',
       more: n => n === 1 ? 'One more!' : `${n} more`,
@@ -750,7 +763,8 @@ const CONFIG = {
       lang: 'English', open: 'افتح الدعوة', sound: 'تشغيل أو إيقاف الصوت',
       hey: n => `أهلًا يا ${n}`,
       q1ok: 'أكيد خبر حلو ✦',
-      q2ok: 'بالظبط.. فرح ✦',
+      q2ok: 'أيوه فرح! بس فرح مين؟ 🤫',
+      no2: 'ركّزوا في اللغز تاني 😉',
       q3ok: 'اتفتحت ✦',
       no: 'لأ.. جرّبوا تاني',
       more: n => n === 1 ? 'كمان واحدة!' : `فاضل ${['', '', '٢', '٣', '٤'][n]}`,
@@ -876,7 +890,7 @@ const game = $('#game'), benv = $('#benv'), ORDER = ['intro', 'q1', 'q2', 'q3', 
       <path d="M0 0L160 112L320 0V214H0Z" fill="url(#paper)"/><path d="M0 0L160 112L320 0V214H0Z" fill="url(#damask)" opacity=".75"/>
       <path d="M1 213L140 98M319 213L180 98" stroke="#c29b57" stroke-width="1" opacity=".55"/>
     </g>
-    <path d="M0 0H320V206Q320 214 312 214H8Q0 214 0 206Z" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+    <path d="M320 0V206Q320 214 312 214H8Q0 214 0 206V0" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
     <g class="fc"><path d="M0 0H320L174 108Q160 118 146 108Z" fill="url(#paper)"/><path d="M0 0H320L174 108Q160 118 146 108Z" fill="url(#damask)" opacity=".75"/>
       <path d="M0 0H320L174 108Q160 118 146 108Z" fill="none" stroke="url(#gold)" stroke-width="1.8" stroke-linejoin="round"/>
       <path d="M14 4L160 104 306 4" fill="none" stroke="#c29b57" stroke-width=".6" stroke-dasharray="1 3" opacity=".9"/></g>
@@ -961,7 +975,7 @@ $$('.choices').forEach(box => {
       setTimeout(() => go(next), 1900);
     } else {
       b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
-      say(step, T().no); nudge('nope');
+      say(step, step === 'q2' ? T().no2 : T().no); nudge('nope');
     }
   }));
 });
