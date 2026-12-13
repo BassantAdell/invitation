@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
-<!-- Zaghrouta: two CC0 (public domain) recordings by Slimane27 on Freesound (sounds 687473 and 687474), joined, softened and looped. -->
+<!-- Zaghrouta: a CC0 (public domain) recording by Slimane27 on Freesound (sound 687474), softened and looped. -->
 <style>
 :root{
   --ivory:#fffbf5;--cream:#f8efe6;--blush:#f4e2de;
@@ -446,7 +446,7 @@ html[lang=ar] .fs{font:400 clamp(21px,2.8vw,25px) var(--ar)}
 </style>
 </head>
 <body>
-<audio id="zag" src="zaghrouta.wav" preload="auto" playsinline></audio>
+<audio id="zag" src="zaghrouta.wav" preload="auto" playsinline loop></audio>
 <div id="bar" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -551,7 +551,7 @@ html[lang=ar] .fs{font:400 clamp(21px,2.8vw,25px) var(--ar)}
     <p class="hint"><span class="en">Hint: scratch it with your finger, like an old phone top-up card</span><span class="ar">تلميح: خربشوا بصباعكم زي كروت الشحن زمان</span></p>
     <div class="scr" id="scr">
       <div class="under">
-        <span class="u-k"><span class="en">The sweet news</span><span class="ar">الخبر الحلو</span></span>
+        <span class="u-k"><span class="en">The secret message</span><span class="ar">الرسالة السرية</span></span>
         <span class="u-n"><span class="en">Ahmed <i>&amp;</i> Bassant</span><span class="ar">أحمد <i>و</i> بسنت</span></span>
         <span class="u-s"><span class="en">are getting married, and they'd love you there</span><span class="ar">هيتجوزوا.. وفرحتهم مش هتكمل غير بيكم</span></span>
       </div>
@@ -701,7 +701,6 @@ const CONFIG = {
   shareUrl: 'https://bassantadell.github.io/invitation/', // the public link guests receive
   defaultLang: 'ar',
   zaghroutaVolume: 0.8,
-  zaghroutaLoopFrom: 5.27,                              // seconds: the cheer at the start plays once, the rest repeats
   text: {
     en: {
       title: 'Wedding of Ahmed & Bassant', pageTitle: 'Ahmed & Bassant · 07.07.2027',
@@ -799,18 +798,13 @@ const Zag = (() => {
     },
     play(){                                   /* call straight from a tap */
       on = true; show();
-      try { a.muted = false; a.volume = CONFIG.zaghroutaVolume; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(() => {}) } catch(e){}
+      try { a.muted = false; a.loop = true; a.volume = CONFIG.zaghroutaVolume; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(() => {}) } catch(e){}
     },
     toggle(){ if (on){ on = false; show(); try { a.pause() } catch(e){} } else this.play() },
     resume(){ if (on) try { const p = a.play(); p && p.catch && p.catch(() => {}) } catch(e){} }
   };
 })();
 $('#snd').addEventListener('click', () => Zag.toggle());
-{
-  const a = $('#zag'), back = () => { try { a.currentTime = CONFIG.zaghroutaLoopFrom } catch(e){} };
-  a.addEventListener('timeupdate', () => { if (a.duration && a.currentTime > a.duration - .45) back() });
-  a.addEventListener('ended', () => { if (!$('#snd').classList.contains('muted') && root.classList.contains('opened')){ back(); const p = a.play(); p && p.catch && p.catch(() => {}) } });
-}
 document.addEventListener('visibilitychange', () => { if (document.hidden){ try { $('#zag').pause() } catch(e){} } else Zag.resume() });
 
 /* =====================================================================
@@ -972,11 +966,11 @@ function paintScratch(){
   scv.width = Math.round(r.width*d); scv.height = Math.round(r.height*d); sx.setTransform(d, 0, 0, d, 0, 0);
   sx.globalCompositeOperation = 'source-over';
   const g = sx.createLinearGradient(0, 0, r.width, r.height);
-  [['0','#8d8d95'],['.2','#d6d6dc'],['.35','#fbfbfd'],['.5','#a9a9b2'],['.7','#e4e4ea'],['1','#7f7f88']].forEach(([o, c]) => g.addColorStop(+o, c));
+  [['0','#9c742a'],['.2','#e3c271'],['.35','#fff0c4'],['.5','#c39640'],['.7','#f2d488'],['1','#8f6822']].forEach(([o, c]) => g.addColorStop(+o, c));
   sx.fillStyle = g; sx.fillRect(0, 0, r.width, r.height);
-  for (let i = 0; i < 900; i++){ sx.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '60,60,70'},${Math.random()*.16})`; sx.fillRect(Math.random()*r.width, Math.random()*r.height, 1.5, 1.5) }
-  sx.strokeStyle = 'rgba(70,70,80,.35)'; sx.lineWidth = 1; sx.strokeRect(10, 10, r.width - 20, r.height - 20);
-  sx.fillStyle = 'rgba(60,60,72,.6)'; sx.textAlign = 'center'; sx.textBaseline = 'middle';
+  for (let i = 0; i < 900; i++){ sx.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '90,60,10'},${Math.random()*.14})`; sx.fillRect(Math.random()*r.width, Math.random()*r.height, 1.5, 1.5) }
+  sx.strokeStyle = 'rgba(110,70,15,.45)'; sx.lineWidth = 1; sx.strokeRect(10, 10, r.width - 20, r.height - 20);
+  sx.fillStyle = 'rgba(90,50,10,.6)'; sx.textAlign = 'center'; sx.textBaseline = 'middle';
   sx.font = lang === 'ar' ? '700 24px "El Messiri", sans-serif' : '600 15px "Playfair Display", serif';
   sx.fillText(`✦  ${T().scratchHere}  ✦`, r.width/2, r.height/2);
   sx.globalCompositeOperation = 'destination-out';
