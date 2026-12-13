@@ -200,11 +200,17 @@ html[lang=ar] .ch b{font:700 clamp(19px,5.2vw,23px)/1.4 var(--ark)}
 .clues{display:flex;gap:14px;font:400 clamp(30px,9vw,40px)/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .clues span{animation:tin .6s var(--b) both,idle 3s ease-in-out infinite;animation-delay:calc(var(--i)*.5s + .5s),calc(var(--i)*.4s)}
 /* catch the hearts */
-.hz{position:relative;width:min(90vw,380px);height:clamp(170px,26vh,230px)}
-.hz button{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;border-radius:50%;
-  animation:tin .5s var(--b) both,bob 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.15s + .4s),calc(var(--i)*-.6s)}
-.hz button svg{width:50px;height:50px;filter:drop-shadow(0 6px 8px rgba(107,31,53,.35))}
-.hz button.got{animation:burst .45s var(--o) forwards;pointer-events:none}
+.hz{position:relative;display:grid;place-items:center;width:min(90vw,380px);height:clamp(150px,22vh,200px)}
+.hz .bh{position:relative;width:clamp(116px,32vw,140px);aspect-ratio:1;display:grid;place-items:center;transform:scale(var(--g,1));transition:transform .35s var(--b);animation:tin .6s var(--b) .4s both}
+.hz .bh svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(107,31,53,.4));animation:beat 1.2s ease-in-out infinite}
+.hz .bh b{position:relative;margin-top:-8%;font:600 18px var(--dsp);color:#fff3dc}
+html[lang=ar] .hz .bh b{font:700 22px var(--ark)}
+.hz .bh::after{content:'👆';position:absolute;bottom:-18%;inset-inline-end:-6%;font:400 34px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;animation:poke 1.2s ease-in-out infinite}
+.hz .bh.tap svg{animation:thump .3s var(--b)}
+.hz .bh.full{pointer-events:none}.hz .bh.full::after{display:none}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+@keyframes thump{from{transform:scale(.82)}to{transform:scale(1)}}
+@keyframes poke{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-8px)}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @keyframes burst{to{transform:scale(1.8);opacity:0}}
 .count{display:flex;gap:8px;direction:ltr}
@@ -246,17 +252,17 @@ html[lang=ar] .snote{font:400 16px var(--ar)}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
 .open .env{animation:none}
 .shadow{position:absolute;left:6%;right:6%;bottom:-9%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,0,8,.55),transparent)}
-.ecard{position:absolute;inset:0;background:linear-gradient(160deg,#fffdf8,#f6ece2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--wine);box-shadow:0 20px 40px -18px rgba(20,0,8,.6)}
-.ecard::before,.ecard::after{content:'';position:absolute;border:1px solid rgba(194,155,87,.7)}
+.ecard{position:absolute;inset:0;background:var(--dmkL) center/calc(var(--S)*.18) calc(var(--S)*.18),var(--velvet);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff6ea;box-shadow:0 20px 40px -18px rgba(20,0,8,.6)}
+.ecard::before,.ecard::after{content:'';position:absolute;border:1px solid rgba(233,207,147,.6)}
 .ecard::before{inset:calc(var(--S)*.04)}
-.ecard::after{inset:calc(var(--S)*.055);border-color:rgba(194,155,87,.3)}
-.ecard .k{font:500 calc(var(--S)*.034) var(--dsp);letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+.ecard::after{inset:calc(var(--S)*.055);border-color:rgba(233,207,147,.22)}
+.ecard .k{font:500 calc(var(--S)*.034) var(--dsp);letter-spacing:.34em;color:var(--goldL);text-transform:uppercase}
 html[lang=ar] .ecard .k{font:600 calc(var(--S)*.05) var(--ark);letter-spacing:0}
 .ecard .n{display:block;font:italic 500 calc(var(--S)*.15)/1.08 var(--dsp)}
 html[lang=ar] .ecard .n{font:700 calc(var(--S)*.18)/1.3 var(--arc)}
-.ecard .w{display:block;font:italic 400 calc(var(--S)*.07)/1 var(--dsp);color:var(--gold)}
+.ecard .w{display:block;font:italic 400 calc(var(--S)*.07)/1 var(--dsp);color:var(--goldL)}
 html[lang=ar] .ecard .w{font:700 calc(var(--S)*.08)/1 var(--arc);margin:calc(var(--S)*-.025) 0}
-.ecard .d{font:500 calc(var(--S)*.038) var(--dsp);letter-spacing:.35em;color:var(--mut);margin-top:calc(var(--S)*.035);direction:ltr}
+.ecard .d{font:500 calc(var(--S)*.038) var(--dsp);letter-spacing:.35em;color:rgba(255,243,220,.78);margin-top:calc(var(--S)*.035);direction:ltr}
 .pt{position:absolute;inset:0;pointer-events:none}
 .pt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pt .f{filter:drop-shadow(0 1px 1.5px rgba(40,0,15,.35))}
@@ -540,8 +546,8 @@ html[lang=ar] .fs{font:400 clamp(21px,2.8vw,25px) var(--ar)}
   <section class="st" data-s="q3">
     <div class="mz" aria-hidden="true"></div>
     <p class="kick"><span class="en">Riddle 3 of 3 · Almost there!</span><span class="ar">اللغز ٣ من ٣ · قرّبتوا خلاص!</span></p>
-    <h2><span class="en">Catch 5 hearts</span><span class="ar">لمّوا ٥ قلوب</span></h2>
-    <p class="hint"><span class="en">Hint: tap the hearts one by one, and the lock opens</span><span class="ar">تلميح: دوسوا على القلوب واحد واحد.. والقفل هيتفتح</span></p>
+    <h2><span class="en">Tap the heart 5 times</span><span class="ar">دوسوا على القلب ٥ مرات</span></h2>
+    <p class="hint"><span class="en">Hint: each tap makes it bigger. On the 5th, the lock opens</span><span class="ar">تلميح: كل دوسة القلب بيكبر.. وفي الخامسة القفل يتفتح</span></p>
     <div class="hz" id="hz"></div>
     <div class="count" id="hcount" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <p class="say" aria-live="polite"></p>
@@ -570,8 +576,8 @@ html[lang=ar] .fs{font:400 clamp(21px,2.8vw,25px) var(--ar)}
         <i class="shadow"></i>
         <div class="ecard">
           <p class="k"><span class="en">The wedding of</span><span class="ar">حفل زفاف</span></p>
-          <span class="en"><span class="n">Ahmed</span><span class="w">&amp;</span><span class="n">Bassant</span></span>
-          <span class="ar"><span class="n">أحمد</span><span class="w">و</span><span class="n">بسنت</span></span>
+          <span class="en"><span class="n"><span class="foil">Ahmed</span></span><span class="w">&amp;</span><span class="n"><span class="foil">Bassant</span></span></span>
+          <span class="ar"><span class="n"><span class="foil">أحمد</span></span><span class="w">و</span><span class="n"><span class="foil">بسنت</span></span></span>
           <p class="d">07 · 07 · 2027</p>
         </div>
         <div class="brooch" id="brooch"></div>
@@ -717,7 +723,7 @@ const CONFIG = {
       q2ok: 'A wedding! But whose? 👀 One riddle left',
       q3ok: 'Unlocked! 🎉 Just one more step',
       no: ['Nooo, look how happy it is 😄 try again', 'No cake this time 😄 try again', 'No exams any more 😄 try again', 'Nobody\'s travelling 😄 try again'],
-      more: n => n === 1 ? 'Just one more heart!' : `${n} more hearts…`,
+      more: n => n === 1 ? 'Just one more tap!' : `${n} more taps…`,
       scratchMore: 'Keep going…', scratchHere: 'SCRATCH HERE'
     },
     ar: {
@@ -732,7 +738,7 @@ const CONFIG = {
       q2ok: 'أيوه فرح! بس فرح مين؟ 👀 فاضل لغز واحد',
       q3ok: 'اتفتح! 🎉 فاضل آخر خطوة',
       no: ['لأ يا جماعة! ده مبسوط أهو 😄 جرّبوا تاني', 'لأ.. مفيش تورتة المرة دي 😄 جرّبوا تاني', 'لأ.. خلاص مفيش امتحانات 😄 جرّبوا تاني', 'لأ.. محدش مسافر 😄 جرّبوا تاني'],
-      more: n => n === 1 ? 'قلب واحد كمان بس!' : `فاضل ${['', '', 'قلبين', '٣ قلوب', '٤ قلوب'][n]}..`,
+      more: n => n === 1 ? 'دوسة كمان بس!' : `فاضل ${['', '', 'دوستين', '٣ دوسات', '٤ دوسات'][n]}..`,
       scratchMore: 'كمان شوية..', scratchHere: 'خربشوا هنا'
     }
   }
@@ -903,7 +909,7 @@ function go(s){
 }
 const say = (st, msg) => { const p = $(`.st[data-s=${st}] .say`); if (!p) return; p.textContent = msg || ''; p.classList.remove('pop'); void p.offsetWidth; if (msg) p.classList.add('pop') };
 $('#start').addEventListener('click', () => { Zag.prime(); go('q1') });
-$$('[data-skip]').forEach(b => b.addEventListener('click', () => { Zag.prime(); go('env') }));
+$$('[data-skip]').forEach(b => b.addEventListener('click', () => { Zag.play(); go('env') }));   /* skipping the riddles: the song starts now */
 
 /* riddles 1 and 2: tap an answer card */
 $$('.choices').forEach(box => {
@@ -925,18 +931,19 @@ $$('.choices').forEach(box => {
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.2 1.7-1.9 3.2-3.2 5.4-3.2C21 4.5 23.1 8 21.6 11.6 19.5 16.4 12 21 12 21z" fill="#8a2e47" stroke="#e9cf93" stroke-width="1.2"/><ellipse cx="8" cy="9" rx="2.2" ry="1.4" fill="#fff" opacity=".45" transform="rotate(-30 8 9)"/></svg>';
 let got = 0, unlocked = false;
 function setupHearts(){
-  const cells = shuffle([[16,22],[50,16],[84,24],[28,58],[72,56],[14,86],[50,84],[86,84]]).slice(0, 5);
-  $('#hz').innerHTML = cells.map(([x, y], i) => `<button type="button" aria-label="♡" style="left:${x + (Math.random()*8 - 4)}%;top:${y + (Math.random()*8 - 4)}%;--i:${i}">${HEART}</button>`).join('');
-  $$('#hz button').forEach(b => b.addEventListener('click', () => {
-    if (b.classList.contains('got') || unlocked) return;
-    b.classList.add('got'); got++;
+  $('#hz').innerHTML = `<button class="bh" type="button" aria-label="♡">${HEART}<b><span class="en">Tap</span><span class="ar">دوسوا</span></b></button>`;
+  const b = $('#hz .bh');
+  b.addEventListener('click', () => {
+    if (unlocked) return;
+    got++; b.style.setProperty('--g', (1 + got*.07).toFixed(2));
+    b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap');
     $$('#hcount i').forEach((d, k) => d.classList.toggle('on', k < got));
     if (got < 5){ say('q3', T().more(5 - got)); face('happy', 700); return }
-    unlocked = true; say('q3', ''); face('wow');
+    unlocked = true; b.classList.add('full'); say('q3', ''); face('wow');
     $('.st[data-s=q3]').classList.add('unlock');
     setTimeout(() => { say('q3', T().q3ok); face('happy'); hearts(8) }, 3300);
     setTimeout(() => go('scratch'), 5800);
-  }));
+  });
 }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
 
