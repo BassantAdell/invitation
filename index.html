@@ -57,6 +57,11 @@ html[lang=ar] .kick{font:600 16px var(--ark);letter-spacing:0;padding:0}
 .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 38px;border-radius:99px;background:var(--wine);color:var(--ivory);font:500 13px var(--dsp);letter-spacing:.2em;text-transform:uppercase;box-shadow:0 14px 28px -14px rgba(107,31,53,.7),inset 0 0 0 1px rgba(233,207,147,.5);transition:transform .25s var(--b),background .3s;animation:breathe 2.6s ease-in-out infinite}
 html[lang=ar] .pbtn{font:600 19px var(--ark);letter-spacing:0}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+#start{position:relative;margin-top:6px;animation:hop 1.6s var(--b) 1s infinite}
+#start::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(194,155,87,.8);animation:ring 1.6s ease-out 1s infinite}
+#start::after{content:'👆';position:absolute;inset-inline-end:-14px;bottom:-26px;font:400 32px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;text-transform:none;animation:poke 1.2s ease-in-out infinite}
+@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-7px) scale(1.06)}38%{transform:translateY(0) scale(.98)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(194,155,87,.75)}100%{box-shadow:0 0 0 18px rgba(194,155,87,0)}}
 .pbtn:active{transform:scale(.95)}
 .lnk{font:italic 400 15px var(--dsp);color:var(--mut);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(140,102,112,.4);padding:8px}
 html[lang=ar] .lnk{font:400 16px var(--ar)}
@@ -402,7 +407,7 @@ html[lang=ar] .vn{font:700 clamp(54px,15vw,96px)/1.35 var(--arc);margin:2px 0 6p
 html[lang=ar] .vs{font:500 17px var(--ark);letter-spacing:0;padding:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;border:1px solid rgba(107,31,53,.35);color:var(--wine);background:#fff;font:500 11.5px var(--dsp);letter-spacing:.2em;text-transform:uppercase;transition:background .35s,color .35s,border-color .35s}
 html[lang=ar] .btn{font:500 16px var(--ark);letter-spacing:0}
-@media (hover:hover){.btn:hover{background:var(--wine);color:#fff;border-color:var(--wine)}}
+@media (hover:hover){.btn:hover,.btn.solid:hover{background:linear-gradient(135deg,#f2d488 0%,#e3c271 35%,#c39640 100%);color:#4a1222;border-color:#c29b57;box-shadow:0 10px 22px -12px rgba(140,100,30,.7)}}
 .btn:active{background:var(--blush)}
 .btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .btn.solid{background:var(--wine);color:#fff;border-color:var(--wine);box-shadow:inset 0 0 0 1px rgba(233,207,147,.5)}
@@ -428,6 +433,12 @@ html[lang=ar] .fn{font:700 clamp(48px,12.5vw,84px)/1.35 var(--arc);margin:20px 0
 .fs{font:italic 400 clamp(19px,2.4vw,23px) var(--dsp);color:#f0d9d3;margin:20px 0 6px}
 html[lang=ar] .fs{font:400 clamp(21px,2.8vw,25px) var(--ar)}
 .finale .band{color:var(--goldL);margin-top:22px}
+.again{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.again button{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:99px;border:1px solid rgba(233,207,147,.55);background:rgba(255,243,220,.07);color:#fff3dc;font:italic 400 14px var(--dsp);transition:background .3s,color .3s,transform .2s var(--b)}
+html[lang=ar] .again button{font:500 15px var(--ark)}
+.again button span[aria-hidden]{font-style:normal;font-size:16px}
+.again button:active{transform:scale(.94)}
+@media (hover:hover){.again button:hover{background:linear-gradient(135deg,#f2d488,#c39640);color:#4a1222;border-color:#c29b57}}
 #toast{position:fixed;z-index:80;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);padding:12px 20px;border-radius:99px;background:var(--wine);color:#fff;font-size:15px;opacity:0;pointer-events:none;transition:.35s var(--o);max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -511,9 +522,9 @@ html[lang=ar] .fs{font:400 clamp(21px,2.8vw,25px) var(--ar)}
     <div class="mz big" aria-hidden="true"></div>
     <p class="hey" id="hey"><span class="en">Hello there</span><span class="ar">أهلًا بيكم</span></p>
     <h2><span class="en">You've got a secret message</span><span class="ar">وصلتلكم رسالة سرية</span></h2>
-    <p class="sub"><span class="en">Our little envelope is hiding a secret… and won't tell until you solve 3 tiny riddles. Ready?</span><span class="ar">صاحبنا الظرف ده شايل جواه سر.. ومش هيقوله غير لما تحلّوا ٣ ألغاز صغيرين. جاهزين؟</span></p>
+    <p class="sub"><span class="en">Our little envelope is hiding a secret…<br>and won't tell until you solve 3 tiny riddles. Ready?</span><span class="ar">صاحبنا الظرف ده شايل جواه سر..<br>ومش هيقوله غير لما تحلّوا ٣ ألغاز صغيرين. جاهزين؟</span></p>
     <button class="pbtn" id="start" type="button"><span class="en">Let's play</span><span class="ar">يلا نلعب</span></button>
-    <button class="lnk" data-skip type="button"><span class="en">No time? Open it now</span><span class="ar">مستعجلين؟ افتحوها على طول</span></button>
+    <button class="lnk" data-skip type="button"><span class="en">No time? Open it now</span><span class="ar">مستعجلين؟ افتح على طول</span></button>
   </section>
 
   <section class="st" data-s="q1">
@@ -555,7 +566,7 @@ html[lang=ar] .fs{font:400 clamp(21px,2.8vw,25px) var(--ar)}
 
   <section class="st" data-s="scratch">
     <div class="mz" aria-hidden="true"></div>
-    <p class="kick"><span class="en">That's it, the very last one!</span><span class="ar">يلا خلاص.. فاضل آخر حاجة!</span></p>
+    <p class="kick"><span class="en">This is the very last one! 🎉</span><span class="ar">خلاص.. دي آخر حاجة! 🎉</span></p>
     <h2><span class="en">Scratch the card</span><span class="ar">خربشوا الكارت</span></h2>
     <p class="hint"><span class="en">Hint: scratch it with your finger, like an old phone top-up card</span><span class="ar">تلميح: خربشوا بصباعكم زي كروت الشحن زمان</span></p>
     <div class="scr" id="scr">
@@ -691,6 +702,10 @@ html[lang=ar] .fs{font:400 clamp(21px,2.8vw,25px) var(--ar)}
     <p class="fd rv" dir="ltr">07 · 07 · 2027</p>
     <p class="fs rv"><span class="en">See you on the seventh of July.</span><span class="ar">نشوفكم يوم ٧ / ٧</span></p>
     <svg class="band rv" viewBox="0 0 320 34" aria-hidden="true"><use href="#flour"/></svg>
+    <div class="again rv">
+      <button type="button" data-again="intro"><span aria-hidden="true">🧩</span><span class="en">Play the riddles again</span><span class="ar">الألغاز تاني</span></button>
+      <button type="button" data-again="env"><span aria-hidden="true">💌</span><span class="en">Open it again</span><span class="ar">افتح الدعوة من الأول</span></button>
+    </div>
   </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1161,7 +1176,15 @@ $('#copy').addEventListener('click', async () => {
 /* ---------- boot ---------- */
 const saved = store.get('ab-lang'), hash = location.hash.slice(1);
 setLang(hash === 'ar' || hash === 'en' ? hash : saved || CONFIG.defaultLang);
-setupHearts(); loop(); go('intro');
+setupHearts(); loop();
+/* the two small buttons at the end: start over from the riddles, or from the envelope */
+const again = (() => { try { const v = sessionStorage.getItem('ab-again'); sessionStorage.removeItem('ab-again'); return v } catch(e){ return null } })();
+go(again === 'env' ? 'env' : 'intro'); if (again) scrollTo(0, 0);
+$$('[data-again]').forEach(b => b.addEventListener('click', () => {
+  try { sessionStorage.setItem('ab-again', b.dataset.again) } catch(e){}
+  try { history.scrollRestoration = 'manual' } catch(e){}
+  scrollTo(0, 0); location.reload();
+}));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitVerse(); if (game.dataset.s === 'scratch' && !scratched) paintScratch() });
 }
 </script>
