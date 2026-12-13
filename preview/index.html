@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>تجربة الافتتاح · أحمد و بسنت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=El+Messiri:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{--e:cubic-bezier(.62,.02,.22,1);--S:320px;
+  --bg1:#fdfbf7;--bg2:#ebe3d6;--p1:#fffdf9;--p2:#f1e9dc;--ink:#5b4a2e;--mut:#8f7d5f}
+html[data-t=blush]{--bg1:#fbf3ef;--bg2:#e8d6cd;--p1:#fbefe9;--p2:#ecd6cc;--ink:#6b4a3e;--mut:#9b7b6e}
+html[data-t=gold]{--bg1:#fbf7ef;--bg2:#e6dccb;--p1:#f2e2b8;--p2:#d2b578;--ink:#5b4a2e;--mut:#8f7d5f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Amiri',serif;color:var(--ink);background:radial-gradient(110% 80% at 50% 42%,var(--bg1) 0%,var(--bg1) 30%,var(--bg2) 100%);-webkit-font-smoothing:antialiased;transition:background .6s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.silk{position:fixed;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:soft-light}
+.bokeh{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(232,196,120,.55),rgba(232,196,120,.18) 45%,transparent 70%);animation:bk var(--t) ease-in-out infinite alternate;opacity:.8}
+@keyframes bk{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--dx),var(--dy)) scale(1.15)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.spark{transform-box:fill-box;transform-origin:center;animation:spk 2.6s ease-in-out infinite}
+@keyframes spk{0%,70%,100%{transform:scale(0) rotate(0);opacity:0}80%{transform:scale(1) rotate(45deg);opacity:1}}
+
+#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.5vh,34px);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;padding:20px}
+.to{text-align:center;transition:opacity .8s,transform .8s var(--e)}
+.to small{display:block;font:400 15px 'El Messiri';color:var(--mut);letter-spacing:.02em}
+.to b{display:block;font:700 clamp(30px,8.5vw,44px)/1.4 'Aref Ruqaa';color:var(--ink)}
+.hint{font:400 16px 'El Messiri';color:var(--mut);display:flex;align-items:center;gap:10px;transition:opacity .6s}
+.hint::before{content:'';width:7px;height:7px;border-radius:50%;background:#b8913f;animation:dot 2s ease-in-out infinite}
+@keyframes dot{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1);opacity:1}}
+#gate.open .to,#gate.open .hint{opacity:0;transform:translateY(-10px);pointer-events:none}
+
+.stage{perspective:1700px;perspective-origin:50% 45%;transition:transform 1.6s var(--e)}
+.env{position:relative;width:var(--S);height:var(--S);transform-style:preserve-3d;animation:float 6s ease-in-out infinite;transition:transform 1.4s var(--e)}
+@keyframes float{0%,100%{transform:rotateX(8deg) rotateZ(-1deg) translateY(0)}50%{transform:rotateX(10deg) rotateZ(1deg) translateY(-6px)}}
+#gate.open .env{animation:none;transform:rotateX(0) translateY(0)}
+.shadow{position:absolute;left:4%;right:4%;bottom:-7%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,10,.28),transparent);filter:blur(6px);transform:translateZ(-40px)}
+
+/* inside: the card */
+.card{position:absolute;inset:0;background:linear-gradient(160deg,#fffefb,#f6f0e5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 0 0 1px rgba(184,145,63,.25)}
+.card::before,.card::after{content:'';position:absolute;border:1px solid rgba(184,145,63,.6)}
+.card::before{inset:calc(var(--S)*.04)}
+.card::after{inset:calc(var(--S)*.055);border-color:rgba(184,145,63,.25)}
+.card .k{font:400 calc(var(--S)*.042) 'El Messiri';color:var(--mut)}
+.card .n{font:700 calc(var(--S)*.19)/1.25 'Aref Ruqaa'}
+.card .w{font:700 calc(var(--S)*.09)/1 'Aref Ruqaa';margin:calc(var(--S)*-.03) 0}
+.card .d{font:400 calc(var(--S)*.04) 'Playfair Display';letter-spacing:.35em;color:var(--mut);margin-top:calc(var(--S)*.03);direction:ltr}
+.gold{background:linear-gradient(110deg,#6e4a12 0%,#a97c2a 18%,#dcb65e 30%,#8f6720 44%,#c69a40 58%,#6e4a12 76%,#b88a35 90%,#7d571a 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sh 5s ease-in-out infinite alternate}
+@keyframes sh{from{background-position:0 0}to{background-position:100% 0}}
+
+/* petals */
+.pt{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;transition:transform 1.25s var(--e)}
+.pt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pt .f{filter:drop-shadow(0 1px 1.5px rgba(70,45,10,.22))}
+.pt.top{transform-origin:50% 0;transform:translateZ(4px)}
+.pt.bottom{transform-origin:50% 100%;transform:translateZ(3px)}
+.pt.right{transform-origin:100% 50%;transform:translateZ(2px)}
+.pt.left{transform-origin:0 50%;transform:translateZ(1px)}
+.pt.top .b,.pt.bottom .b{transform:rotateX(180deg)}
+.pt.left .b,.pt.right .b{transform:rotateY(180deg)}
+#gate.open .pt.top{transform:translateZ(4px) rotateX(178deg);transition-delay:.45s}
+#gate.open .pt.bottom{transform:translateZ(3px) rotateX(-178deg);transition-delay:.85s}
+#gate.open .pt.right{transform:translateZ(2px) rotateY(178deg);transition-delay:1.2s}
+#gate.open .pt.left{transform:translateZ(1px) rotateY(-178deg);transition-delay:1.5s}
+
+/* the brooch that closes it */
+.brooch{position:absolute;left:50%;top:50%;width:calc(var(--S)*.24);height:calc(var(--S)*.24);margin:calc(var(--S)*-.12) 0 0 calc(var(--S)*-.12);transform:translateZ(9px);transition:transform .9s var(--e),opacity .7s .2s}
+.brooch svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(60,40,10,.35))}
+#gate:not(.open) .brooch{animation:glint 3.2s ease-in-out infinite}
+@keyframes glint{0%,100%{transform:translateZ(9px) scale(1)}50%{transform:translateZ(9px) scale(1.04)}}
+#gate.open .brooch{transform:translateZ(140px) scale(1.25) rotate(-12deg);opacity:0}
+
+/* after it opens: the card comes to you */
+#gate.reveal .stage{transform:scale(var(--Z,1.15))}
+#gate.open .card{transform:translateZ(6px);transition:transform 1s 1.9s var(--e)}
+#gate.reveal .pt{opacity:0;transition:transform 1.25s var(--e),opacity 1s .2s}
+.after{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .8s 1s}
+#gate.reveal~.after{opacity:1;pointer-events:auto}
+.btn{height:44px;padding:0 20px;border-radius:99px;border:1px solid rgba(184,145,63,.6);background:rgba(255,255,255,.6);font:400 15px 'El Messiri';color:var(--ink)}
+.sw{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;display:flex;gap:8px;z-index:5}
+.sw button{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.15),inset 0 0 0 2px #fff}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #b8913f,inset 0 0 0 2px #fff}
+</style>
+</head>
+<body>
+<audio id="music" src="../music.mp3" loop preload="auto" playsinline></audio>
+<svg class="silk" width="100%" height="100%" aria-hidden="true"><filter id="sk"><feTurbulence type="fractalNoise" baseFrequency=".003 .02" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.3 -.3"/></filter><rect width="100%" height="100%" filter="url(#sk)"/></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--p1)" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2=".3">
+      <stop offset="0" stop-color="#8a6320"/><stop offset=".25" stop-color="#e9c977"/><stop offset=".42" stop-color="#fff3cc"/><stop offset=".6" stop-color="#b8862f"/><stop offset=".8" stop-color="#f1d48a"/><stop offset="1" stop-color="#8a6320"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-.6 0;.6 0;-.6 0" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f6efe6"/><stop offset="1" stop-color="#bfae9c"/></radialGradient>
+    <pattern id="damask" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 1C9.5 4.5 11.5 6.5 15 8 11.5 9.5 9.5 11.5 8 15 6.5 11.5 4.5 9.5 1 8 4.5 6.5 6.5 4.5 8 1Z" fill="none" stroke="#b8913f" stroke-width=".35" opacity=".5"/><circle cx="8" cy="8" r="1" fill="#c9a24a" opacity=".35"/></pattern>
+    <pattern id="liner" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#f7efe0"/>
+      <path d="M5 1.2C6 3.4 6.6 4 8.8 5 6.6 6 6 6.6 5 8.8 4 6.6 3.4 6 1.2 5 3.4 4 4 3.4 5 1.2Z" fill="#d7b46a" opacity=".75"/>
+      <circle cx="0" cy="0" r=".7" fill="#c9a24a"/><circle cx="10" cy="0" r=".7" fill="#c9a24a"/><circle cx="0" cy="10" r=".7" fill="#c9a24a"/><circle cx="10" cy="10" r=".7" fill="#c9a24a"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="bokeh" id="bokeh" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="gate" role="button" tabindex="0" aria-label="افتح الدعوة">
+  <p class="to"><small>دعوة خاصة إلى</small><b id="gName">أغلى الناس</b></p>
+  <div class="stage">
+    <div class="env" id="env">
+      <i class="shadow"></i>
+      <div class="card">
+        <p class="k">حفل زفاف</p>
+        <p class="n gold">أحمد</p><p class="w gold">و</p><p class="n gold">بسنت</p>
+        <p class="d">07 · 07 · 2027</p>
+      </div>
+      <div class="brooch" id="brooch"></div>
+    </div>
+  </div>
+  <p class="hint">اضغطوا على الدعوة عشان تتفتح</p>
+</div>
+<div class="after"><button class="btn" id="again">افتحها تاني</button></div>
+<div class="sw" aria-label="لون الظرف">
+  <button data-t="pearl" aria-pressed="true" style="background:#fffdf9" aria-label="أبيض لؤلؤي"></button>
+  <button data-t="blush" aria-pressed="false" style="background:#ecd6cc" aria-label="بلاش"></button>
+  <button data-t="gold" aria-pressed="false" style="background:linear-gradient(135deg,#f2e2b8,#c9a24a)" aria-label="دهبي"></button>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s), env = $('#env'), gate = $('#gate'), root = document.documentElement;
+/* petals: one shape, turned to each side */
+const SHAPE = 'M0 0H100V2.5C93 22 72 42 50 56C28 42 7 22 0 2.5Z';
+const LINE = 'M5 3.5C14 21 32 37 50 48.5C68 37 86 21 95 3.5';
+const sides = [['left',-90],['right',90],['bottom',180],['top',0]];
+for (const [n, r] of sides){
+  const d = document.createElement('div'); d.className = 'pt ' + n;
+  const g = inner => `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g transform="rotate(${r} 50 50)">${inner}</g></svg>`;
+  d.innerHTML =
+    g(`<path d="${SHAPE}" fill="url(#paper)"/><path d="${SHAPE}" fill="url(#damask)" opacity=".55"/><path d="${SHAPE}" fill="none" stroke="url(#gold)" stroke-width=".9" vector-effect="non-scaling-stroke"/><path class="ln" d="${LINE}" fill="none" stroke="url(#gold)" stroke-width=".55" vector-effect="non-scaling-stroke"/><g class="dots"></g>`).replace('<svg', '<svg class="f"') +
+    g(`<path d="${SHAPE}" fill="url(#liner)"/><path d="${SHAPE}" fill="none" stroke="#c9a24a" stroke-width=".8" vector-effect="non-scaling-stroke"/>`).replace('<svg', '<svg class="b"');
+  env.insertBefore(d, $('#brooch'));
+}
+/* lace: tiny gold beads along the inner line of each petal */
+document.querySelectorAll('.pt .f').forEach(svg => {
+  const p = svg.querySelector('.ln'), L = p.getTotalLength(), out = svg.querySelector('.dots'); let h = '';
+  for (let i = 0; i <= 34; i++){ const q = p.getPointAtLength(L*i/34); h += `<circle cx="${q.x.toFixed(2)}" cy="${(q.y - 1.3).toFixed(2)}" r="1.25" fill="none" stroke="url(#gold)" stroke-width=".5" vector-effect="non-scaling-stroke"/>`; if (i % 2) h += `<circle cx="${q.x.toFixed(2)}" cy="${(q.y + 2.4).toFixed(2)}" r=".55" fill="url(#gold)"/>` }
+  out.innerHTML = h;
+});
+/* the brooch: a gold rim set with pearls, monogram in the middle */
+{
+  let pearls = ''; for (let i = 0; i < 16; i++){ const a = i/16*Math.PI*2; pearls += `<circle cx="${(50 + Math.cos(a)*41).toFixed(2)}" cy="${(50 + Math.sin(a)*41).toFixed(2)}" r="4.6" fill="url(#pearl)"/>` }
+  $('#brooch').innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="url(#gold)"/>${pearls}<circle cx="50" cy="50" r="33" fill="url(#gold)" stroke="#7a5418" stroke-width=".6"/><circle cx="50" cy="50" r="28.5" fill="none" stroke="#fff3cc" stroke-width=".5" opacity=".8"/><text x="50" y="60" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="27" fill="#6b4a14">AB</text><path class="spark" d="M22 14l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z" fill="#fff"/><path class="spark" style="animation-delay:1.3s" d="M80 72l1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2 4-1.2z" fill="#fff"/></svg>`;
+}
+/* warm lights */
+{ let h = ''; for (let i = 0; i < 16; i++){ const s = 40 + Math.random()*150; h += `<i style="width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;margin:-${s/2}px;--t:${8 + Math.random()*10}s;--dx:${(Math.random()-.5)*80}px;--dy:${(Math.random()-.5)*80}px;opacity:${(.25 + Math.random()*.55).toFixed(2)}"></i>` } $('#bokeh').innerHTML = h }
+/* gold foil burst */
+const FX = (() => {
+  const c = $('#fx'), g = c.getContext('2d'); let P = [], raf = 0, W = 0, H = 0;
+  const cols = ['#f6dc94','#d9b25a','#fff1c8','#b8862f','#ecd08a'];
+  function sz(){ const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W*d; c.height = H*d; g.setTransform(d,0,0,d,0,0) }
+  function step(){
+    g.clearRect(0,0,W,H);
+    P = P.filter(p => p.y < H + 30 && p.life > 0);
+    for (const p of P){
+      p.vy += .07; p.vx *= .985; p.vy *= .985; p.x += p.vx + Math.sin(p.ph += .05)*.6; p.y += p.vy; p.r += p.vr; p.life -= .0025;
+      const sx = Math.cos(p.r*1.7);
+      g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.scale(sx, 1); g.globalAlpha = Math.min(1, p.life*2);
+      g.fillStyle = p.c; g.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      if (sx > .8){ g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(-p.w/2, -p.h/2, p.w, p.h*.35) }
+      g.restore();
+    }
+    raf = P.length ? requestAnimationFrame(step) : 0;
+  }
+  return { burst(x, y, n){ sz(); for (let i = 0; i < n; i++){ const a = Math.random()*Math.PI*2, s = 3 + Math.random()*9;
+      P.push({x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s - 5, r:Math.random()*6, vr:(Math.random()-.5)*.3, ph:Math.random()*6, w:4 + Math.random()*7, h:6 + Math.random()*9, c:cols[i % cols.length], life:1}) }
+    if (!raf) raf = requestAnimationFrame(step) } };
+})();
+/* size */
+function size(){
+  const S = Math.round(Math.min(innerWidth*.8, innerHeight*.5, 440)); root.style.setProperty('--S', S + 'px');
+  root.style.setProperty('--Z', Math.min(innerWidth*.94/S, innerHeight*.78/S, 1.35).toFixed(3));
+}
+size(); addEventListener('resize', size);
+/* guest name */
+try { const g = new URLSearchParams(location.search).get('to'); if (g) $('#gName').textContent = g.trim().slice(0, 40) } catch(e){}
+/* open */
+const music = $('#music'); let busy = false;
+function open(){
+  if (busy) return; busy = true;
+  try { music.volume = .85; const p = music.play(); p && p.catch && p.catch(() => {}) } catch(e){}
+  gate.classList.add('open');
+  setTimeout(() => { const b = env.getBoundingClientRect(); FX.burst(b.left + b.width/2, b.top + b.height/2, 160) }, 2150);
+  setTimeout(() => gate.classList.add('reveal'), 2900);
+}
+gate.addEventListener('click', open);
+gate.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open() } });
+$('#again').addEventListener('click', () => { gate.classList.remove('reveal'); setTimeout(() => { gate.classList.remove('open'); busy = false }, 300) });
+document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation(); root.dataset.t = b.dataset.t; document.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
+}
+</script>
+</body>
+</html>
