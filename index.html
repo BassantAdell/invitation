@@ -123,7 +123,11 @@ html:not(.opened) .pill{background:rgba(60,10,25,.35);border-color:rgba(233,207,
 .open .be .fo{animation:fop .42s ease-out .48s forwards}
 @keyframes fcl{to{transform:scaleY(0)}}
 @keyframes fop{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.open .be .lt{animation:lup 1s var(--o) .85s forwards}
+.be .lt2{opacity:0;transform:translateY(-92px)}
+.open .be .lt:not(.lt2){animation:lup 1s var(--o) .85s forwards,hide 0s 1.9s forwards}
+.open .be .lt2{transform-box:fill-box;transform-origin:50% 50%;animation:show 0s 1.9s forwards,lfront .9s var(--o) 1.9s forwards}
+@keyframes show{to{opacity:1}}@keyframes hide{to{opacity:0}}
+@keyframes lfront{from{transform:translateY(-92px)}to{transform:translateY(-40px) scale(1.06)}}
 @keyframes lup{to{transform:translateY(-92px)}}
 .nope .be{animation:nope .5s}
 @keyframes nope{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
@@ -526,7 +530,7 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
     <i class="up" aria-hidden="true"></i>
     <p class="hey" id="hey"><span class="en">Hello there</span><span class="ar">أهلًا بيكم</span></p>
     <h2 class="big"><span class="en"><span class="foil">You've got a secret message</span></span><span class="ar"><span class="foil">وصلتلكم رسالة سرية</span></span></h2>
-    <p class="sub"><span class="en">The envelope up there holds a secret..<br>and it won't open until you solve 3 riddles<b class="rdy">Ready?</b></span><span class="ar">الظرف اللي فوق ده شايل جواه سر..<br>ومش هيتفتح غير لما تحلّوا ٣ ألغاز<b class="rdy">جاهزين؟</b></span></p>
+    <p class="sub"><span class="en">The envelope up there holds a secret..<br>and it won't open until you solve 2 riddles and break its seal<b class="rdy">Ready?</b></span><span class="ar">الظرف اللي فوق ده شايل جواه سر..<br>ومش هيتفتح غير لما تحلّوا لغزين وتكسروا الختم<b class="rdy">جاهزين؟</b></span></p>
     <button class="pbtn" id="start" type="button"><span class="en">Let's play</span><span class="ar">يلا نلعب</span></button>
     <button class="lnk" data-skip type="button"><span class="en">In a hurry? Open it now</span><span class="ar">مستعجلين؟ افتح على طول</span></button>
   </section>
@@ -555,7 +559,7 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
 
   <section class="st" data-s="q3">
     <i class="up" aria-hidden="true"></i>
-    <p class="kick"><span class="en">The last riddle</span><span class="ar">اللغز الأخير</span></p>
+    <p class="kick"><span class="en">Almost there</span><span class="ar">قرّبتوا خلاص</span></p>
     <h2><span class="en">Break the seal</span><span class="ar">اكسروا الختم</span></h2>
     <p class="sub"><span class="en">Tap the seal on the envelope 5 times</span><span class="ar">دوسوا على الختم اللي على الظرف ٥ مرات</span></p>
     <div class="count" id="hcount" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -563,9 +567,9 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
   </section>
 
   <section class="st" data-s="scratch">
-    <p class="kick"><span class="en">This is the very last one! 💌</span><span class="ar">خلاص.. دي آخر حاجة! 💌</span></p>
+    <p class="kick"><span class="en">This is the very last one! ❤️</span><span class="ar">خلاص.. دي آخر حاجة! ❤️</span></p>
     <h2><span class="en">Scratch the card</span><span class="ar">خربشوا الكارت</span></h2>
-    <p class="hint"><span class="en">Like an old phone top-up card</span><span class="ar">زي كروت الشحن زمان</span></p>
+    <p class="hint"><span class="en">Hint: like an old phone top-up card</span><span class="ar">تلميح: زي كروت الشحن زمان</span></p>
     <div class="scr" id="scr">
       <div class="under">
         <span class="u-k"><span class="en">The secret message</span><span class="ar">الرسالة السرية</span></span>
@@ -878,6 +882,12 @@ const game = $('#game'), benv = $('#benv'), ORDER = ['intro', 'q1', 'q2', 'q3', 
       <path d="M14 4L160 104 306 4" fill="none" stroke="#c29b57" stroke-width=".6" stroke-dasharray="1 3" opacity=".9"/></g>
     <g clip-path="url(#body)"><g class="shine"><rect x="-60" y="-10" width="60" height="240" fill="url(#beam)" transform="skewX(-18)"/></g></g>
     ${ribbon(0, 104, 320, 22, 'rh1')}${ribbon(0, 104, 320, 22, 'rh2')}${ribbon(149, 0, 22, 214, 'rv1')}${ribbon(149, 0, 22, 214, 'rv2')}
+    <g class="lt lt2">
+      <rect x="25" y="16" width="270" height="180" rx="12" fill="url(#gold)" stroke="#8a6320" stroke-width="1"/>
+      <rect x="33" y="24" width="254" height="164" rx="4" fill="none" stroke="rgba(110,70,15,.45)" stroke-width="1"/>
+      <text class="ar" x="160" y="114" text-anchor="middle" font-family="El Messiri,sans-serif" font-weight="700" font-size="19" fill="rgba(90,50,10,.6)">✦  خربشوا هنا  ✦</text>
+      <text class="en" x="160" y="112" text-anchor="middle" font-family="Playfair Display,serif" font-weight="600" font-size="12" fill="rgba(90,50,10,.6)">✦  SCRATCH HERE  ✦</text>
+    </g>
     <g transform="translate(160 115)">
       <circle class="flash" r="44" fill="#fff3cc"/>
       <circle class="sring" r="34" fill="none" stroke="#e9cf93" stroke-width="1.6"/>
@@ -967,14 +977,18 @@ const CRACKS = (() => {
     for (let i = 0; i < d.length; i++) v.setInt16(44 + i*2, Math.max(-1, Math.min(1, d[i]))*32767, true);
     return URL.createObjectURL(new Blob([v], {type:'audio/wav'}));
   };
-  const make = n => {
-    const big = n >= 5, N = Math.floor(sr*(big ? .55 : .16)), d = new Float32Array(N), f0 = big ? 170 : 260, T = big ? .3 : .1;
-    let prev = 0, ph = 0;
-    for (let i = 0; i < N; i++){
-      const t = i/sr, k = i/N, x = Math.random()*2 - 1, hp = x - prev; prev = x;
-      ph += 2*Math.PI*f0*Math.pow(55/f0, Math.min(1, t/T))/sr;
-      d[i] = (hp*.55*Math.pow(1 - k, big ? 2.4 : 7)*(big && i % 1100 < 70 ? 2 : 1) + Math.sin(ph)*(big ? .7 : .4)*Math.exp(-t*(big ? 10 : 28)))*(big ? 1 : .5 + n*.12);
+  const bell = (d, f, at, amp, decay) => {
+    const s0 = Math.floor(at*sr);
+    for (let i = s0; i < d.length; i++){
+      const t = (i - s0)/sr, e = Math.min(1, t/.004)*Math.exp(-t*decay), w = 2*Math.PI*f*t;
+      d[i] += amp*e*(Math.sin(w) + .42*Math.sin(2*w)*Math.exp(-t*4) + .18*Math.sin(2.76*w)*Math.exp(-t*7));
     }
+  };
+  const make = n => {
+    const big = n >= 5, d = new Float32Array(Math.floor(sr*(big ? 1.6 : .55)));
+    for (let i = 0; i < Math.floor(sr*.05); i++){ const t = i/sr; d[i] += .35*Math.sin(2*Math.PI*150*t)*Math.exp(-t*70) }   /* a soft "tok" under the finger */
+    if (!big) bell(d, [784, 880, 988, 1175][n - 1], 0, .32, 7);
+    else [1047, 1319, 1568, 2093].forEach((f, k) => bell(d, f, k*.07, .24, 3.2));
     return wav(d);
   };
   try { return [1, 2, 3, 4, 5].map(make) } catch(e){ return [] }
@@ -983,7 +997,7 @@ function crack(n){ try { const a = new Audio(CRACKS[Math.min(n, 5) - 1]); a.volu
 /* a small buzz: vibrate on Android; on iPhone (iOS 18+) toggling a hidden switch gives a haptic tick */
 let hapt = null;
 function buzz(big){
-  try { if (navigator.vibrate && navigator.vibrate(big ? [25, 40, 35] : 18)) return } catch(e){}
+  try { if (navigator.vibrate && navigator.vibrate(big ? [60, 50, 90, 50, 180] : 40)) return } catch(e){}
   try {
     if (!hapt){ hapt = document.createElement('label'); hapt.setAttribute('aria-hidden', 'true'); hapt.style.cssText = 'position:fixed;left:-200px;top:0;opacity:0;pointer-events:none';
       const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1; hapt.appendChild(i); document.body.appendChild(hapt) }
@@ -1000,11 +1014,11 @@ $('#sealBtn').addEventListener('click', () => {
   hearts(10, '✦', null, true); say('q3', T().q3ok);
   setTimeout(() => { benv.classList.add('open'); game.classList.add('opening'); hearts(12) }, 650);
   setTimeout(() => {                       /* the gold card that rose from the envelope flies into place */
-    const a = $('#benv .lt rect').getBoundingClientRect();
+    const a = $('#benv .lt2 rect').getBoundingClientRect();
     go('scratch'); benv.classList.add('flown');
     const b = scr.getBoundingClientRect();
     if (!reduced && a.width && b.width) scr.animate([{transformOrigin:'0 0', transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width/b.width},${a.height/b.height})`}, {transformOrigin:'0 0', transform:'none'}], {duration:950, easing:'cubic-bezier(.22,.61,.21,1)'});
-  }, 3000);
+  }, 3800);
 });
 
 /* the scratch card */
