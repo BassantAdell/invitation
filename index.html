@@ -157,6 +157,7 @@ html[lang=ar] .st h2.big{font-size:clamp(36px,10vw,54px)}
 .st .sub{font:italic 400 clamp(16px,4.3vw,19px)/1.6 var(--dsp);color:rgba(255,246,234,.8);max-width:32ch}
 html[lang=ar] .st .sub{font:400 clamp(18px,4.9vw,21px)/1.75 var(--ar)}
 .st .kick{color:var(--goldL)}
+#game:not(.skipped) .w-h,#game.skipped .w-and{display:none}
 .rdy{display:block;margin-top:6px;font:italic 500 1.1em var(--dsp);color:var(--goldL)}
 html[lang=ar] .rdy{font:700 1.15em var(--ark)}
 .hey{font:italic 400 20px var(--dsp);color:var(--goldL);margin-bottom:-6px}
@@ -563,7 +564,7 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
   </section>
 
   <section class="st" data-s="env">
-    <p class="to"><small><span class="en">And here is your invitation</span><span class="ar">ودي دعوتكم</span></small><b id="gName"><span class="en">with love</span><span class="ar">من القلب</span></b></p>
+    <p class="to"><small><span class="en"><span class="w-and">And here</span><span class="w-h">Here</span> is your invitation</span><span class="ar"><span class="w-and">و</span>دي دعوتكم</span></small><b id="gName"><span class="en">with love</span><span class="ar">من القلب</span></b></p>
     <div class="stage">
       <div class="env" id="env">
         <i class="shadow"></i>
@@ -922,7 +923,7 @@ function go(s){
 }
 const say = (st, msg) => { const p = $(`.st[data-s=${st}] .say`); if (!p) return; p.textContent = msg || ''; p.classList.remove('pop'); void p.offsetWidth; if (msg) p.classList.add('pop') };
 $('#start').addEventListener('click', () => { Zag.prime(); go('q1') });
-$$('[data-skip]').forEach(b => b.addEventListener('click', () => { Zag.play(); go('env') }));   /* skipping the riddles: the song starts now */
+$$('[data-skip]').forEach(b => b.addEventListener('click', () => { Zag.play(); game.classList.add('skipped'); go('env') }));   /* skipping the riddles: the song starts now */
 
 /* riddles 1 and 2: each right answer unties one ribbon */
 $$('.choices').forEach(box => {
@@ -1177,6 +1178,7 @@ setLang(hash === 'ar' || hash === 'en' ? hash : saved || CONFIG.defaultLang);
 loop();
 /* the two small buttons at the end: start over from the riddles, or from the envelope */
 const again = (() => { try { const v = sessionStorage.getItem('ab-again'); sessionStorage.removeItem('ab-again'); return v } catch(e){ return null } })();
+if (again === 'env') game.classList.add('skipped');
 go(again === 'env' ? 'env' : 'intro'); if (again) scrollTo(0, 0);
 $$('[data-again]').forEach(b => b.addEventListener('click', () => {
   try { sessionStorage.setItem('ab-again', b.dataset.again) } catch(e){}
