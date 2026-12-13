@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رسالة سرية · A secret message</title>
-<meta name="claude:search" content="A wedding invitation for Ahmed and Bassant (7 July 2027, Zahabia Hall) that starts as a secret message held by a cute thinking envelope character: guests guess whether the news is good, guess the occasion, catch hearts so the envelope unlocks itself, scratch a gold card to reveal who is getting married (a song starts), then tap an envelope that unfolds and the ornate ivory, wine and gold invitation appears. Arabic and English.">
+<meta name="claude:search" content="A wedding invitation for Ahmed and Bassant (7 July 2027, Zahabia Hall) that starts as a secret message in a large sealed ivory envelope on wine velvet: each of three short riddles (good or bad news, which occasion, tap the wax seal five times) unties a ribbon or breaks the seal, the letter rises, scratch a gold card to reveal who is getting married (a song starts), then tap an envelope that unfolds and the ornate ivory, wine and gold invitation appears. Arabic and English.">
 <meta name="description" content="وصلتلكم رسالة سرية… مش هتتفتح غير لما تحلّوا اللغز · A secret message: solve the riddle to open it.">
 <meta name="theme-color" content="#5a1729">
 <meta property="og:type" content="website">
@@ -57,11 +57,6 @@ html[lang=ar] .kick{font:600 16px var(--ark);letter-spacing:0;padding:0}
 .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 38px;border-radius:99px;background:var(--wine);color:var(--ivory);font:500 13px var(--dsp);letter-spacing:.2em;text-transform:uppercase;box-shadow:0 14px 28px -14px rgba(107,31,53,.7),inset 0 0 0 1px rgba(233,207,147,.5);transition:transform .25s var(--b),background .3s;animation:breathe 2.6s ease-in-out infinite}
 html[lang=ar] .pbtn{font:600 19px var(--ark);letter-spacing:0}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-#start{position:relative;margin-top:6px;animation:hop 1.6s var(--b) 1s infinite}
-#start::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(194,155,87,.8);animation:ring 1.6s ease-out 1s infinite}
-#start::after{content:'👆';position:absolute;inset-inline-end:-14px;bottom:-26px;font:400 32px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;text-transform:none;animation:poke 1.2s ease-in-out infinite}
-@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-7px) scale(1.06)}38%{transform:translateY(0) scale(.98)}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(194,155,87,.75)}100%{box-shadow:0 0 0 18px rgba(194,155,87,0)}}
 .pbtn:active{transform:scale(.95)}
 .lnk{font:italic 400 15px var(--dsp);color:var(--mut);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(140,102,112,.4);padding:8px}
 html[lang=ar] .lnk{font:400 16px var(--ar)}
@@ -81,146 +76,126 @@ html.nosong #snd{display:none}
 html[dir=rtl] #bar{transform-origin:100% 0}
 
 /* =================== THE GAME =================== */
-#game{position:fixed;inset:0;z-index:60;overflow:hidden;overflow:clip;background:var(--dmk) center/72px 72px,radial-gradient(110% 70% at 50% 28%,#fffdf9 0%,var(--cream) 60%,var(--blush) 100%);transition:opacity 1s var(--o),visibility 0s 1s}
+/* one deep velvet room; a big sealed envelope sits at the top: two ribbons and a wax seal, one per riddle */
+#game{position:fixed;inset:0;z-index:60;overflow:hidden;overflow:clip;color:#fff6ea;background:var(--dmkL) center/72px 72px,var(--velvet);transition:opacity 1s var(--o),visibility 0s 1s;
+  --top:calc(max(14px,env(safe-area-inset-top)) + 58px);--W:min(82vw,380px,48vh)}
 #game.gone{opacity:0;visibility:hidden;pointer-events:none}
+html:not(.opened) .pill{background:rgba(60,10,25,.35);border-color:rgba(233,207,147,.45);color:#fff3dc}
 .drift{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.drift i{position:absolute;bottom:-40px;font-style:normal;color:var(--gold);opacity:0;animation:rise linear infinite}
-.drift i.r{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold)}
-@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:var(--op,.35)}50%{transform:translate(var(--sx,20px),-55vh) rotate(160deg)}90%{opacity:var(--op,.35)}100%{transform:translate(0,-112vh) rotate(320deg);opacity:0}}
-.g-top{position:absolute;z-index:5;top:max(14px,env(safe-area-inset-top));left:0;right:0;height:38px;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none;transition:opacity .5s}
-.g-top i{width:22px;height:4px;border-radius:4px;background:rgba(107,31,53,.18);transition:background .5s,width .5s var(--b)}
-.g-top i.on{background:var(--wine);width:30px}
-#game[data-s=intro] .g-top,#game[data-s=env] .g-top{opacity:0}
-.st{--dx:40px;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:64px 22px 40px;
+.drift i{position:absolute;bottom:-40px;font-style:normal;color:var(--goldL);opacity:0;animation:rise linear infinite}
+.drift i.r{width:12px;height:12px;border-radius:50%;border:1px solid var(--goldL)}
+@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:var(--op,.3)}50%{transform:translate(var(--sx,20px),-55vh) rotate(160deg)}90%{opacity:var(--op,.3)}100%{transform:translate(0,-112vh) rotate(320deg);opacity:0}}
+
+#benv{position:absolute;z-index:2;left:50%;top:calc(var(--top) - var(--W)*.206);width:var(--W);margin-left:calc(var(--W)/-2);pointer-events:none;transition:opacity .8s var(--o),transform 1.1s var(--o),translate 1s var(--o)}
+#benv.open{translate:0 calc(var(--W)*.24)}
+#benv.open~.prog,#game.opening .st[data-s=q3]>:not(.say){opacity:0;transition:opacity .5s}
+#game[data-s=q3] .be .sg{scale:1.15}
+#benv .halo{position:absolute;left:-22%;right:-22%;top:4%;bottom:-6%;background:radial-gradient(closest-side,rgba(233,207,147,.26),rgba(233,207,147,0));animation:halo 4.5s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+#benv .bwrap{position:relative;animation:float 5s ease-in-out infinite}
+#benv svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 22px 26px rgba(20,0,8,.55))}
+#game[data-s=scratch] #benv,#game[data-s=env] #benv{opacity:0;transform:translateY(-50px) scale(.9)}
+.be .shine{transform-box:view-box;animation:shine 5.5s ease-in-out 1.5s infinite}
+@keyframes shine{0%{transform:translateX(-260px)}35%,100%{transform:translateX(420px)}}
+/* ribbons slide away when a riddle is solved */
+.be .rb{transform-box:fill-box;transition:transform 1s var(--o),opacity .9s}
+.u1 .be .rv1{transform:translateY(-70px);opacity:0}.u1 .be .rv2{transform:translateY(70px);opacity:0}
+.u2 .be .rh1{transform:translateX(-90px);opacity:0}.u2 .be .rh2{transform:translateX(90px);opacity:0}
+/* the wax seal */
+.be .sg{transform-box:fill-box;transform-origin:center}
+.tap .be .sg{animation:thump .32s var(--b)}
+#game[data-s=q3] .be .sring{animation:sring 1.8s ease-out infinite}
+.be .sring{opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes sring{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.45)}}
+.be .ck{fill:none;stroke:#1d0309;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;transition:stroke-dashoffset .35s var(--o)}
+.be .ck.on{stroke-dashoffset:0}
+.be .half{transform-box:fill-box;transform-origin:center;transition:transform 1.1s cubic-bezier(.5,0,.75,0),opacity 1s .2s}
+.broken .be .sL{transform:translate(-34px,70px) rotate(-50deg);opacity:0}
+.broken .be .sR{transform:translate(34px,70px) rotate(50deg);opacity:0}
+#game .broken .be .ck,#game .broken .be .sring{opacity:0;animation:none}
+.be .flash{opacity:0;transform-box:fill-box;transform-origin:center}
+.broken .be .flash{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:0;transform:scale(.3)}30%{opacity:.95}100%{opacity:0;transform:scale(1.7)}}
+/* then the flap lifts and the letter rises */
+.be .fc,.be .fo{transform-box:view-box;transform-origin:160px 0px}
+.be .fo{transform:scaleY(0)}
+.open .be .fc{animation:fcl .38s ease-in .1s forwards}
+.open .be .fo{animation:fop .42s ease-out .48s forwards}
+@keyframes fcl{to{transform:scaleY(0)}}
+@keyframes fop{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.open .be .lt{animation:lup 1s var(--o) .85s forwards}
+@keyframes lup{to{transform:translateY(-92px)}}
+.nope .be{animation:nope .5s}
+@keyframes nope{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+.prog{position:absolute;z-index:2;left:0;right:0;top:calc(var(--top) + var(--W)*.63 + 16px);display:flex;justify-content:center;gap:12px;direction:ltr;pointer-events:none;transition:opacity .5s}
+.prog i{width:8px;height:8px;transform:rotate(45deg);border:1px solid rgba(233,207,147,.75);transition:background .4s,box-shadow .4s}
+.prog i.on{background:var(--goldL);box-shadow:0 0 10px rgba(233,207,147,.9);animation:pip .5s var(--b)}
+@keyframes pip{from{scale:.2}to{scale:1}}
+#game[data-s=scratch] .prog,#game[data-s=env] .prog{opacity:0}
+#sealBtn{position:absolute;z-index:4;left:50%;top:calc(var(--top) + var(--W)*.341);width:calc(var(--W)*.34);height:calc(var(--W)*.34);margin:calc(var(--W)*-.17) 0 0 calc(var(--W)*-.17);border-radius:50%;pointer-events:none}
+#game[data-s=q3] #sealBtn{pointer-events:auto}
+#sealBtn:focus-visible{outline:2px solid var(--goldL);outline-offset:4px}
+
+.st{--dx:40px;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:calc(var(--top) + var(--W)*.63 + 40px) 22px max(26px,env(safe-area-inset-bottom));
   opacity:0;visibility:hidden;transform:translateX(var(--dx));transition:opacity .6s var(--o),transform .8s var(--o),visibility 0s .8s}
+.st[data-s=scratch]{padding-top:64px}
+.st[data-s=q3]{justify-content:flex-start;padding-top:calc(var(--top) + var(--W)*.63 + 46px)}
+.up{width:14px;height:14px;border-top:1.5px solid var(--goldL);border-left:1.5px solid var(--goldL);transform:rotate(45deg);margin-bottom:4px;animation:up 1.4s ease-in-out infinite}
+@keyframes up{0%,100%{translate:0 4px;opacity:.5}50%{translate:0 -4px;opacity:1}}
 html[dir=rtl] .st{--dx:-40px}
 .st.past{--dx:-40px}
 html[dir=rtl] .st.past{--dx:40px}
 .st.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--o) .15s,transform .9s var(--o) .15s}
-.st h2{font:500 clamp(32px,8.6vw,50px)/1.15 var(--dsp);color:var(--wine)}
-html[lang=ar] .st h2{font:700 clamp(36px,10vw,56px)/1.4 var(--arc)}
-.st .sub{font:italic 400 clamp(16px,4.3vw,19px)/1.55 var(--dsp);color:var(--mut);max-width:30ch}
-html[lang=ar] .st .sub{font:400 clamp(18px,4.9vw,21px)/1.7 var(--ar)}
-.hey{font:italic 400 21px var(--dsp);color:var(--wine2)}
-html[lang=ar] .hey{font:700 25px/1.5 var(--arc)}
-.hint{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:18px;max-width:min(92vw,420px);text-wrap:balance;text-align:start;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(194,155,87,.55);font:italic 400 15px var(--dsp);color:var(--wine2);animation:hintin .8s var(--b) .7s both}
+.st h2{font:500 clamp(28px,7.6vw,42px)/1.2 var(--dsp);color:#fff6ea}
+html[lang=ar] .st h2{font:700 clamp(32px,8.8vw,48px)/1.45 var(--arc)}
+.st h2.big{font-size:clamp(32px,8.8vw,48px)}
+html[lang=ar] .st h2.big{font-size:clamp(36px,10vw,54px)}
+.st .sub{font:italic 400 clamp(16px,4.3vw,19px)/1.6 var(--dsp);color:rgba(255,246,234,.8);max-width:32ch}
+html[lang=ar] .st .sub{font:400 clamp(18px,4.9vw,21px)/1.75 var(--ar)}
+.st .kick{color:var(--goldL)}
+.hey{font:italic 400 20px var(--dsp);color:var(--goldL);margin-bottom:-6px}
+html[lang=ar] .hey{font:700 24px/1.5 var(--arc)}
+.hint{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:18px;max-width:min(92vw,420px);text-wrap:balance;background:rgba(255,246,234,.07);box-shadow:inset 0 0 0 1px rgba(233,207,147,.45);font:italic 400 15px var(--dsp);color:#f6e3cf;animation:hintin .8s var(--b) .5s both}
 html[lang=ar] .hint{font:500 16px var(--ark)}
-.hint::before{content:'';width:9px;height:9px;flex:none;background:var(--gold);transform:rotate(45deg);border-radius:1px}
-@keyframes hintin{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
-.say{min-height:1.6em;font:italic 500 18px var(--dsp);color:var(--wine2)}
-html[lang=ar] .say{font:700 19px var(--ark)}
+.hint::before{content:'';width:7px;height:7px;flex:none;background:var(--goldL);transform:rotate(45deg)}
+@keyframes hintin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.say{min-height:1.6em;font:italic 500 18px var(--dsp);color:var(--goldL)}
+html[lang=ar] .say{font:600 20px var(--ark)}
 .say.pop{animation:pop .4s var(--b)}
+#game .lnk{color:rgba(255,236,226,.72);text-decoration-color:rgba(233,207,147,.45)}
+.heart{position:fixed;z-index:65;pointer-events:none;font:400 22px/1 Georgia,serif;color:var(--goldL);text-shadow:0 0 10px rgba(233,207,147,.7);animation:float-h 1.6s var(--o) both}
+@keyframes float-h{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--hx),var(--hy,-110px)) scale(1.15);opacity:0}}
 
-/* the envelope friend */
-.mz{width:clamp(100px,28vw,128px);flex:none}
-.mz.big{width:clamp(160px,46vw,210px);margin-bottom:2px}
-.mascot{display:block;width:100%;height:auto;overflow:visible}
-.mascot .mb{transform-box:fill-box;transform-origin:50% 100%;animation:tilt 4s ease-in-out infinite}
-@keyframes tilt{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-3px)}}
-.mascot .lid{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.mascot .pupg{animation:look 5s ease-in-out infinite}
-@keyframes look{0%,35%{transform:translate(2px,-2.5px)}45%,80%{transform:translate(-2px,-2.5px)}90%,100%{transform:translate(0,0)}}
-.mascot .br{animation:brow 5s ease-in-out infinite}
-@keyframes brow{0%,35%{transform:translateY(-2.5px)}45%,100%{transform:translateY(0)}}
-.mascot .think{transform-box:fill-box;transform-origin:0 100%;animation:bub 3s ease-in-out infinite}
-@keyframes bub{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.04)}}
-.mascot .dt{animation:dt 1.4s infinite}
-.mascot .dt:nth-child(2){animation-delay:.2s}.mascot .dt:nth-child(3){animation-delay:.4s}
-@keyframes dt{0%,60%,100%{opacity:.25}30%{opacity:1}}
-.mascot .arm path{fill:none;stroke:#3b1420;stroke-width:2.6;stroke-linecap:round}
-.mascot .arm circle{fill:#fff;stroke:#3b1420;stroke-width:1.5}
-.mascot .arm,.mascot .keyw,.mascot .plock,.mascot .letter,.mascot .lglow{display:none}
-.mascot .al-down,.mascot .ar-cheek{display:block}
-.mascot .tap{animation:tap 1.1s ease-in-out infinite}
-@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
-.st[data-s=q3] .mascot .ar-cheek,.st[data-s=q3] .mascot .seal{display:none}
-.st[data-s=q3] .mascot .ar-key,.st[data-s=q3] .mascot .keyw,.st[data-s=q3] .mascot .plock,.st[data-s=q3] .mascot .letter,.st[data-s=q3] .mascot .lglow{display:block}
-.st[data-s=q3] .mascot .lglow{opacity:0}
-/* riddle 1: the envelope is beaming, so the answer is easy to see */
-.st[data-s=q1] .mz{width:clamp(130px,38vw,165px)}
-#game[data-face=think] .st[data-s=q1] .lid,#game[data-face=think] .st[data-s=q1] .m-think,#game[data-face=think] .st[data-s=q1] .think,#game[data-face=think] .st[data-s=q1] .arm{display:none}
-#game[data-face=think] .st[data-s=q1] .hap,#game[data-face=think] .st[data-s=q1] .m-happy,#game[data-face=think] .st[data-s=q1] .clap{display:block}
-#game[data-face=think] .st[data-s=q1] .clap{animation-duration:.5s}
-#game[data-face=think] .st[data-s=q1] .mb{animation:glee 1.3s ease-in-out infinite}
-@keyframes glee{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
-.st[data-s=q1] .mascot ellipse[fill="#e98aa2"]{opacity:.8}
-.st[data-s=q3]:not(.unlock) .mascot .plock{transform-box:fill-box;transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-.st[data-s=q3] .mascot .letter{opacity:0}
-.st[data-s=q3] .mascot .ar-down{display:none}
-#game[data-face=wow] .st.on .ar-cheek,#game[data-face=oops] .st.on .ar-cheek{display:none}
-#game[data-face=wow] .st.on .ar-down,#game[data-face=oops] .st.on .ar-down{display:block}
-#game[data-face=happy] .st.on .arm{display:none}
-#game[data-face=happy] .st.on .clap{display:block}
-.mascot .cl{transform-box:fill-box;transform-origin:0% 100%;animation:clapL .22s ease-in-out infinite alternate}
-.mascot .cr{transform-box:fill-box;transform-origin:100% 100%;animation:clapR .22s ease-in-out infinite alternate}
-@keyframes clapL{from{transform:rotate(-18deg)}to{transform:rotate(0)}}
-@keyframes clapR{from{transform:rotate(18deg)}to{transform:rotate(0)}}
-/* the envelope unlocks itself with its key */
-.st[data-s=q3] .mz{width:clamp(140px,min(44vw,25vh),190px)}
-.unlock .mascot .key{transform-box:fill-box;transform-origin:0% 50%;animation:keygo 1.3s var(--o) forwards}
-@keyframes keygo{0%{transform:none}50%,62%{transform:translate(-36px,6px) scaleX(1)}80%{transform:translate(-36px,6px) scaleX(.3)}100%{transform:translate(-36px,6px) scaleX(1)}}
-.unlock .mascot .lglow{transform-box:fill-box;transform-origin:center;animation:flash .7s ease-out 1.25s}
-@keyframes flash{0%{opacity:0;transform:scale(.3)}35%{opacity:.95}100%{opacity:0;transform:scale(1.5)}}
-.unlock .mascot .psh{transform-box:view-box;transform-origin:67px 42px;animation:shk .45s var(--b) 1.3s forwards}
-@keyframes shk{to{transform:translateY(-7px) rotate(-55deg)}}
-.unlock .mascot .plock,.unlock .mascot .keyw{transform-box:fill-box;transform-origin:center;animation:drop .7s ease-in 2.05s forwards}
-@keyframes drop{to{transform:translateY(60px) rotate(28deg);opacity:0}}
-.unlock .mascot .flap{transform-box:fill-box;transform-origin:50% 0;animation:flapup .8s var(--sym) 2.6s forwards}
-@keyframes flapup{0%{transform:scaleY(1);fill:#fffdf8}49%{fill:#fffdf8}50%{fill:#6b1f35}100%{transform:scaleY(-1);fill:#6b1f35}}
-.unlock .mascot .letter{animation:peek .7s var(--b) 3.2s forwards}
-@keyframes peek{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(-16px)}}
-.mascot .hap,.mascot .m-happy,.mascot .m-oops,.mascot .m-wow,.mascot .sweat,.mascot .acc-bow,.mascot .acc-tiara,.mascot .acc-key{display:none}
-#game[data-face=happy] .st.on .lid,#game[data-face=happy] .st.on .m-think,#game[data-face=happy] .st.on .think{display:none}
-#game[data-face=happy] .st.on .hap,#game[data-face=happy] .st.on .m-happy{display:block}
-#game[data-face=happy] .st.on .mb{animation:jump .7s var(--b) 2}
-@keyframes jump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(2px) scale(1.06,.92)}60%{transform:translateY(-16px) scale(.96,1.05)}}
-#game[data-face=oops] .st.on .m-think,#game[data-face=oops] .st.on .think{display:none}
-#game[data-face=oops] .st.on .m-oops,#game[data-face=oops] .st.on .sweat{display:block}
-#game[data-face=oops] .st.on .mb{animation:wob .5s ease-in-out}
-@keyframes wob{20%,60%{transform:rotate(-7deg)}40%,80%{transform:rotate(7deg)}}
-#game[data-face=wow] .st.on .m-think,#game[data-face=wow] .st.on .think{display:none}
-#game[data-face=wow] .st.on .m-wow{display:block}
-.heart{position:fixed;z-index:65;pointer-events:none;font:400 24px/1 Georgia,serif;color:var(--wine2);animation:float-h 1.6s var(--o) both}
-@keyframes float-h{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--hx),-110px) scale(1.15);opacity:0}}
+/* the start button: gold, with a light sweeping across it */
+#start{position:relative;overflow:hidden;margin-top:8px;background:linear-gradient(135deg,#f2d488 0%,#e3c271 38%,#c39640 100%);color:#4a1222;box-shadow:0 16px 30px -14px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.45);animation:hop 2.2s var(--b) 1.2s infinite,ring 2.2s ease-out 1.2s infinite}
+#start::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 2.2s ease-in-out 1.2s infinite}
+#start span{position:relative;z-index:1}
+@keyframes hop{0%,60%,100%{transform:translateY(0) scale(1)}18%{transform:translateY(-6px) scale(1.04)}34%{transform:translateY(0) scale(.99)}}
+@keyframes sweep{0%,40%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+@keyframes ring{0%{box-shadow:0 16px 30px -14px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.45),0 0 0 0 rgba(233,207,147,.75)}70%,100%{box-shadow:0 16px 30px -14px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.45),0 0 0 18px rgba(233,207,147,0)}}
 
-/* answer cards: big, one tap, easy for everyone */
-.choices{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:12px;width:min(90vw,400px);margin-top:4px}
-.ch{position:relative;display:grid;justify-items:center;gap:4px;padding:16px 8px 14px;border-radius:20px;background:radial-gradient(circle at 35% 25%,#fff,#fbf3ec 75%);box-shadow:0 12px 24px -14px rgba(107,31,53,.5),inset 0 0 0 1.5px rgba(194,155,87,.7);
-  animation:tin .6s var(--b) both,idle 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*.1s + .3s),calc(var(--i)*.45s);transition:transform .2s var(--b),box-shadow .3s,opacity .3s}
-.ch .e{font:400 clamp(34px,10vw,46px)/1.1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
-.ch b{font:600 clamp(17px,4.6vw,20px)/1.3 var(--dsp);color:var(--wine)}
-html[lang=ar] .ch b{font:700 clamp(19px,5.2vw,23px)/1.4 var(--ark)}
-.ch:active{transform:scale(.94)}
-.ch.no{animation:shake .5s;opacity:.45;box-shadow:inset 0 0 0 1.5px rgba(107,31,53,.2)}
-.ch.yes{background:var(--velvet);box-shadow:0 0 0 3px var(--goldL),0 14px 30px -12px rgba(107,31,53,.7);animation:win .7s var(--b)}
-.ch.yes b{color:#fff3dc}
-.choices.done .ch:not(.yes){opacity:.25;pointer-events:none}
-@keyframes tin{from{opacity:0;transform:translateY(30px) scale(.5) rotate(-8deg)}}
-@keyframes idle{0%,100%{translate:0 0}50%{translate:0 -4px}}
+/* answer cards: few words, a gold line icon each */
+.choices{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:12px;width:min(88vw,380px);margin-top:6px}
+.ch{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 14px;border-radius:16px;color:#fff6ea;background:linear-gradient(180deg,rgba(255,246,234,.11),rgba(255,246,234,.03));box-shadow:inset 0 0 0 1px rgba(233,207,147,.5),0 14px 26px -16px rgba(0,0,0,.7);
+  animation:tin .6s var(--o) both;animation-delay:calc(var(--i)*.08s + .3s);transition:transform .2s var(--b),background .3s,opacity .3s,box-shadow .3s}
+.ch svg{width:34px;height:34px;fill:none;stroke:var(--goldL);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.ch b{font:500 17px/1.3 var(--dsp)}
+html[lang=ar] .ch b{font:600 20px/1.35 var(--ark)}
+.ch:active{transform:scale(.95)}
+@media (hover:hover){.ch:hover{background:rgba(255,246,234,.16)}}
+.ch.no{animation:shake .5s;opacity:.4}
+.ch.yes{background:linear-gradient(135deg,#f2d488,#e3c271 40%,#c39640);color:#4a1222;box-shadow:0 0 0 4px rgba(233,207,147,.25),0 16px 30px -12px rgba(0,0,0,.6);animation:win .6s var(--b)}
+.ch.yes svg{stroke:#4a1222}
+.choices.done .ch:not(.yes){opacity:.22;pointer-events:none}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-@keyframes win{from{transform:scale(.6)}to{transform:none}}
-@keyframes pop{from{transform:scale(.6)}to{transform:none}}
-.clues{display:flex;gap:14px;font:400 clamp(30px,9vw,40px)/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
-.clues span{animation:tin .6s var(--b) both,idle 3s ease-in-out infinite;animation-delay:calc(var(--i)*.5s + .5s),calc(var(--i)*.4s)}
-/* catch the hearts */
-.hz{position:relative;display:grid;place-items:center;width:min(90vw,380px);height:clamp(150px,22vh,200px)}
-.hz .bh{position:relative;width:clamp(116px,32vw,140px);aspect-ratio:1;display:grid;place-items:center;transform:scale(var(--g,1));transition:transform .35s var(--b);animation:tin .6s var(--b) .4s both}
-.hz .bh svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(107,31,53,.4));animation:beat 1.2s ease-in-out infinite}
-.hz .bh b{position:relative;margin-top:-8%;font:600 18px var(--dsp);color:#fff3dc}
-html[lang=ar] .hz .bh b{font:700 22px var(--ark)}
-.hz .bh::after{content:'👆';position:absolute;bottom:-18%;inset-inline-end:-6%;font:400 34px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;animation:poke 1.2s ease-in-out infinite}
-.hz .bh.tap svg{animation:thump .3s var(--b)}
-.hz .bh.full{pointer-events:none}.hz .bh.full::after{display:none}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
-@keyframes thump{from{transform:scale(.82)}to{transform:scale(1)}}
-@keyframes poke{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-8px)}}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes burst{to{transform:scale(1.8);opacity:0}}
-.count{display:flex;gap:8px;direction:ltr}
-.count i{width:16px;height:16px;transform:rotate(45deg);border-radius:3px;background:rgba(107,31,53,.14);transition:background .3s}
-.count i.on{background:var(--wine2);animation:pop .35s var(--b)}
+@keyframes win{from{transform:scale(.85)}to{transform:none}}
+@keyframes pop{from{transform:scale(.7)}to{transform:none}}
+@keyframes thump{from{transform:scale(.86)}to{transform:scale(1)}}
+.count{display:flex;gap:9px;direction:ltr;margin-top:4px}
+.count i{width:11px;height:11px;transform:rotate(45deg);border:1px solid rgba(233,207,147,.6);transition:background .3s}
+.count i.on{background:var(--goldL);animation:pip .35s var(--b)}
 
 /* scratch card */
 .scr{position:relative;width:min(86vw,350px);aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--dmk) center/56px 56px,#fff;box-shadow:0 20px 40px -20px rgba(107,31,53,.5),inset 0 0 0 1px var(--line);display:grid;place-items:center;text-align:center}
@@ -443,8 +418,13 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (orientation:landscape) and (max-height:560px){
-  .st{padding:52px 24px 24px;gap:6px}
-  .mz{display:none}
+  #game{--W:min(40vw,68vh);--top:50vh}
+  #benv{left:27%;top:calc(50% - var(--W)*.52)}
+  .prog{right:auto;width:54%;top:calc(50% + var(--W)*.36)}
+  #sealBtn{left:27%;top:calc(50% + var(--W)*.027)}
+  .st{padding:44px 24px 20px 52%;gap:6px}
+  .st[data-s=scratch]{padding:44px 24px 20px}
+  .st[data-s=q3]{justify-content:center;padding-top:44px}
   .st h2,html[lang=ar] .st h2{font-size:clamp(26px,8.5vh,38px)}
   .slot{width:42px;height:50px}.tile{width:44px;height:44px}
   .wh button{height:30px}
@@ -514,61 +494,55 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
 </div>
 
 <!-- ======================= THE GAME ======================= -->
-<div id="game" data-s="intro" data-face="think" role="dialog" aria-modal="true" aria-label="A secret message · رسالة سرية">
+<div id="game" data-s="intro" role="dialog" aria-modal="true" aria-label="A secret message · رسالة سرية">
   <div class="drift" id="drift" aria-hidden="true"></div>
-  <div class="g-top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="benv" aria-hidden="true"><i class="halo"></i><div class="bwrap"></div></div>
+  <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button id="sealBtn" type="button" aria-label="Break the seal · اكسروا الختم"></button>
 
   <section class="st on" data-s="intro">
-    <div class="mz big" aria-hidden="true"></div>
     <p class="hey" id="hey"><span class="en">Hello there</span><span class="ar">أهلًا بيكم</span></p>
-    <h2><span class="en">You've got a secret message</span><span class="ar">وصلتلكم رسالة سرية</span></h2>
-    <p class="sub"><span class="en">Our little envelope is hiding a secret…<br>and won't tell until you solve 3 tiny riddles. Ready?</span><span class="ar">صاحبنا الظرف ده شايل جواه سر..<br>ومش هيقوله غير لما تحلّوا ٣ ألغاز صغيرين. جاهزين؟</span></p>
+    <h2 class="big"><span class="en"><span class="foil">You've got a secret message</span></span><span class="ar"><span class="foil">وصلتلكم رسالة سرية</span></span></h2>
+    <p class="sub"><span class="en">This envelope holds a secret..<br>and it opens only with 3 riddles. Ready?</span><span class="ar">الظرف ده شايل جواه سر..<br>ومش هيتفتح غير بـ٣ ألغاز. جاهزين؟</span></p>
     <button class="pbtn" id="start" type="button"><span class="en">Let's play</span><span class="ar">يلا نلعب</span></button>
-    <button class="lnk" data-skip type="button"><span class="en">No time? Open it now</span><span class="ar">مستعجلين؟ افتح على طول</span></button>
+    <button class="lnk" data-skip type="button"><span class="en">In a hurry? Open it now</span><span class="ar">مستعجلين؟ افتح على طول</span></button>
   </section>
 
   <section class="st" data-s="q1">
-    <div class="mz" aria-hidden="true"></div>
-    <p class="kick"><span class="en">Riddle 1 of 3</span><span class="ar">اللغز ١ من ٣</span></p>
+    <p class="kick"><span class="en">Riddle one</span><span class="ar">اللغز الأول</span></p>
     <h2><span class="en">Good news or bad news?</span><span class="ar">خبر حلو ولا وحش؟</span></h2>
-    <p class="hint"><span class="en">Hint: tap an answer. Look how cheerful the envelope is!</span><span class="ar">تلميح: دوسوا على إجابة.. وبصّوا الظرف مبسوط إزاي!</span></p>
     <div class="choices" data-q="q1">
-      <button class="ch" type="button" data-ok style="--i:0"><span class="e">😍</span><b><span class="en">Good news</span><span class="ar">خبر حلو</span></b></button>
-      <button class="ch" type="button" data-no="0" style="--i:1"><span class="e">😢</span><b><span class="en">Bad news</span><span class="ar">خبر وحش</span></b></button>
+      <button class="ch" type="button" data-ok style="--i:0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.8C1.6 7.8 3.6 4.5 7 4.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.4 0 5.4 3.3 4 6.7C19 15.7 12 20 12 20z"/></svg><b><span class="en">Good news</span><span class="ar">خبر حلو</span></b></button>
+      <button class="ch" type="button" data-no style="--i:1"><svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .4-8A5 5 0 0 1 17 8.6 3.2 3.2 0 0 1 17 15z"/><path d="M9 18l-.8 2.4M13 18l-.8 2.4M17 18l-.8 2.4"/></svg><b><span class="en">Bad news</span><span class="ar">خبر وحش</span></b></button>
     </div>
     <p class="say" aria-live="polite"></p>
   </section>
 
   <section class="st" data-s="q2">
-    <div class="mz" aria-hidden="true"></div>
-    <p class="kick"><span class="en">Riddle 2 of 3</span><span class="ar">اللغز ٢ من ٣</span></p>
-    <h2><span class="en">Guess the occasion!</span><span class="ar">خمّنوا المناسبة إيه؟</span></h2>
-    <p class="hint"><span class="en">Hint: the envelope dropped these clues</span><span class="ar">تلميح: الظرف وقّع منه شوية حاجات</span></p>
-    <div class="clues" aria-hidden="true"><span style="--i:0">💍</span><span style="--i:1">🤍</span><span style="--i:2">🎶</span></div>
+    <p class="kick"><span class="en">Riddle two</span><span class="ar">اللغز التاني</span></p>
+    <h2><span class="en">What's the occasion?</span><span class="ar">المناسبة إيه؟</span></h2>
     <div class="choices" data-q="q2">
-      <button class="ch" type="button" data-no="1" style="--i:0"><span class="e">🎂</span><b><span class="en">A birthday</span><span class="ar">عيد ميلاد</span></b></button>
-      <button class="ch" type="button" data-ok style="--i:1"><span class="e">💍</span><b><span class="en">A wedding</span><span class="ar">فرح</span></b></button>
-      <button class="ch" type="button" data-no="2" style="--i:2"><span class="e">🎓</span><b><span class="en">A graduation</span><span class="ar">تخرّج</span></b></button>
-      <button class="ch" type="button" data-no="3" style="--i:3"><span class="e">✈️</span><b><span class="en">A trip</span><span class="ar">سفرية</span></b></button>
+      <button class="ch" type="button" data-no style="--i:0"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 16.2c2.3 1.2 2.6-.9 4.7 0s2.4.9 4.6 0 2.4.9 4.7 0M12 13v-3"/><path d="M12 7.6c-1.1-.9-.4-2.4 0-3.1.4.7 1.1 2.2 0 3.1z"/></svg><b><span class="en">A birthday</span><span class="ar">عيد ميلاد</span></b></button>
+      <button class="ch" type="button" data-ok style="--i:1"><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="5"/><circle cx="15" cy="15" r="5"/><path d="M13.3 7.4L15 5l1.7 2.4L15 9.6z"/></svg><b><span class="en">A wedding</span><span class="ar">فرح</span></b></button>
+      <button class="ch" type="button" data-no style="--i:2"><svg viewBox="0 0 24 24"><path d="M2 9.5L12 5l10 4.5L12 14z"/><path d="M6 11.5v4.2c3.5 2.6 8.5 2.6 12 0v-4.2M22 9.5v5"/></svg><b><span class="en">A graduation</span><span class="ar">تخرّج</span></b></button>
+      <button class="ch" type="button" data-no style="--i:3"><svg viewBox="0 0 24 24"><path d="M21 3.5L3 10.8l7 2.6 2.6 7.1z"/><path d="M10 13.4L21 3.5"/></svg><b><span class="en">A trip</span><span class="ar">سفرية</span></b></button>
     </div>
     <p class="say" aria-live="polite"></p>
   </section>
 
   <section class="st" data-s="q3">
-    <div class="mz" aria-hidden="true"></div>
-    <p class="kick"><span class="en">Riddle 3 of 3 · Almost there!</span><span class="ar">اللغز ٣ من ٣ · قرّبتوا خلاص!</span></p>
-    <h2><span class="en">Tap the heart 5 times</span><span class="ar">دوسوا على القلب ٥ مرات</span></h2>
-    <p class="hint"><span class="en">Hint: each tap makes it bigger. On the 5th, the lock opens</span><span class="ar">تلميح: كل دوسة القلب بيكبر.. وفي الخامسة القفل يتفتح</span></p>
-    <div class="hz" id="hz"></div>
+    <i class="up" aria-hidden="true"></i>
+    <p class="kick"><span class="en">The last riddle</span><span class="ar">اللغز الأخير</span></p>
+    <h2><span class="en">Break the seal</span><span class="ar">اكسروا الختم</span></h2>
+    <p class="sub"><span class="en">Tap it 5 times</span><span class="ar">دوسوا عليه ٥ مرات</span></p>
     <div class="count" id="hcount" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <p class="say" aria-live="polite"></p>
   </section>
 
   <section class="st" data-s="scratch">
-    <div class="mz" aria-hidden="true"></div>
     <p class="kick"><span class="en">This is the very last one! 🎉</span><span class="ar">خلاص.. دي آخر حاجة! 🎉</span></p>
     <h2><span class="en">Scratch the card</span><span class="ar">خربشوا الكارت</span></h2>
-    <p class="hint"><span class="en">Hint: scratch it with your finger, like an old phone top-up card</span><span class="ar">تلميح: خربشوا بصباعكم زي كروت الشحن زمان</span></p>
+    <p class="hint"><span class="en">Like an old phone top-up card</span><span class="ar">زي كروت الشحن زمان</span></p>
     <div class="scr" id="scr">
       <div class="under">
         <span class="u-k"><span class="en">The secret message</span><span class="ar">الرسالة السرية</span></span>
@@ -622,9 +596,8 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
     <article class="card rv" id="card">
       <svg class="cnr tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cnr tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cnr bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cnr br" aria-hidden="true"><use href="#corner"/></svg>
       <svg class="crest" id="crest" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
-      <p class="bism foil-d ar" lang="ar">بسم الله الرحمن الرحيم</p>
-      <p class="bism-en en">In the name of God, the Most Gracious, the Most Merciful</p>
-      <p class="verse ar" lang="ar" dir="rtl"><span>﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا</span><span>لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</span></p>
+      <p class="bism foil-d" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+      <p class="verse" lang="ar" dir="rtl"><span>﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا</span><span>لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</span></p>
       <p class="verse-en en">“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”</p>
       <p class="ref"><span class="en">Ar-Rum · 30 : 21</span><span class="ar">سورة الروم · ٢١</span></p>
       <svg class="orn" viewBox="0 0 320 34" aria-hidden="true"><use href="#flour"/></svg>
@@ -734,11 +707,11 @@ const CONFIG = {
       begun: 'The celebration has begun', after: 'Thank you for celebrating with us',
       lang: 'العربية', open: 'Open the invitation', sound: 'Sound on or off',
       hey: n => `Hello, ${n}`,
-      q1ok: 'Yes! Happy news. Two more to go 🎉',
-      q2ok: 'A wedding! But whose? 👀 One riddle left',
-      q3ok: 'Unlocked! 🎉 Just one more step',
-      no: ['Nooo, look how happy it is 😄 try again', 'No cake this time 😄 try again', 'No exams any more 😄 try again', 'Nobody\'s travelling 😄 try again'],
-      more: n => n === 1 ? 'Just one more tap!' : `${n} more taps…`,
+      q1ok: 'Happy news, of course ✦',
+      q2ok: 'Exactly, a wedding ✦',
+      q3ok: 'It’s open ✦',
+      no: 'Not quite.. try again',
+      more: n => n === 1 ? 'One more!' : `${n} more`,
       scratchMore: 'Keep going…', scratchHere: 'SCRATCH HERE'
     },
     ar: {
@@ -749,11 +722,11 @@ const CONFIG = {
       begun: 'الفرح بدأ', after: 'شكرًا إنكم كنتم معانا',
       lang: 'English', open: 'افتح الدعوة', sound: 'تشغيل أو إيقاف الصوت',
       hey: n => `أهلًا يا ${n}`,
-      q1ok: 'صح! خبر يفرّح.. فاضل لغزين 🎉',
-      q2ok: 'أيوه فرح! بس فرح مين؟ 👀 فاضل لغز واحد',
-      q3ok: 'اتفتح! 🎉 فاضل آخر خطوة',
-      no: ['لأ يا جماعة! ده مبسوط أهو 😄 جرّبوا تاني', 'لأ.. مفيش تورتة المرة دي 😄 جرّبوا تاني', 'لأ.. خلاص مفيش امتحانات 😄 جرّبوا تاني', 'لأ.. محدش مسافر 😄 جرّبوا تاني'],
-      more: n => n === 1 ? 'دوسة كمان بس!' : `فاضل ${['', '', 'دوستين', '٣ دوسات', '٤ دوسات'][n]}..`,
+      q1ok: 'أكيد خبر حلو ✦',
+      q2ok: 'بالظبط.. فرح ✦',
+      q3ok: 'اتفتحت ✦',
+      no: 'لأ.. جرّبوا تاني',
+      more: n => n === 1 ? 'كمان واحدة!' : `فاضل ${['', '', '٢', '٣', '٤'][n]}`,
       scratchMore: 'كمان شوية..', scratchHere: 'خربشوا هنا'
     }
   }
@@ -843,73 +816,91 @@ document.addEventListener('visibilitychange', () => { if (document.hidden){ try 
 /* =====================================================================
    THE GAME: intro → good or bad news? → which occasion? → catch the hearts → scratch card → envelope
    ===================================================================== */
-const game = $('#game'), ORDER = ['intro', 'q1', 'q2', 'q3', 'scratch', 'env'];
+const game = $('#game'), benv = $('#benv'), ORDER = ['intro', 'q1', 'q2', 'q3', 'scratch', 'env'];
 
-/* the envelope friend who keeps the secret */
-const MASCOT = `<svg class="mascot" viewBox="-6 -34 154 152">
-  <ellipse cx="60" cy="112" rx="30" ry="3.5" fill="rgba(107,31,53,.14)"/>
-  <g class="mb">
-    <g class="legs"><path d="M46 94v11M74 94v11" fill="none" stroke="#3b1420" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="43" cy="106.5" rx="6.5" ry="3.4" fill="#6b1f35"/><ellipse cx="77" cy="106.5" rx="6.5" ry="3.4" fill="#6b1f35"/></g>
-    <g class="acc-tiara"><path d="M40 31l5-14 8 9 7-15 7 15 8-9 5 14z" fill="url(#gold)" stroke="#8a6320" stroke-width=".6"/><circle cx="45" cy="16" r="2.4" fill="url(#pearl)"/><circle cx="60" cy="10" r="2.8" fill="url(#pearl)"/><circle cx="75" cy="16" r="2.4" fill="url(#pearl)"/></g>
-    <rect x="14" y="28" width="92" height="68" rx="9" fill="url(#paper)" stroke="url(#gold)" stroke-width="2"/>
-    <path class="flap" d="M16 30L60 56L104 30Z" fill="#fffdf8" stroke="#c29b57" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle class="seal" cx="60" cy="48" r="5.5" fill="url(#stone)" stroke="url(#gold)" stroke-width="1"/>
-    <circle class="lglow" cx="60" cy="47" r="20" fill="#fff3cc"/>
-    <g class="plock"><path class="psh" d="M53 42v-5.5a7 7 0 0 1 14 0V42" fill="none" stroke="#8a6320" stroke-width="3.6" stroke-linecap="round"/><path d="M53 42v-5.5a7 7 0 0 1 14 0V42" fill="none" stroke="#f3d58a" stroke-width="1.4" stroke-linecap="round" class="psh"/><rect x="48.5" y="40" width="23" height="18" rx="3.5" fill="url(#gold)" stroke="#7a5418" stroke-width="1.3"/><rect x="51" y="42.3" width="6" height="2" rx="1" fill="#fff8dd" opacity=".8"/><circle cx="60" cy="48" r="2.6" fill="#4a2a08"/><path d="M60 49v4.4" stroke="#4a2a08" stroke-width="2" stroke-linecap="round"/></g>
-    <g class="letter"><rect x="30" y="24" width="60" height="20" rx="2" fill="#fff" stroke="#c29b57"/><path d="M60 37c-3-3-6-1-4.5 1.5L60 42l4.5-3.5C66 36 63 34 60 37z" fill="#8a2e47"/></g>
-    <g transform="translate(44 66)"><g class="lid"><ellipse rx="6.6" ry="7.6" fill="#fff" stroke="#3b1420" stroke-width="1.4"/><g class="pupg"><circle r="3.5" fill="#3b1420"/><circle cx="-1.2" cy="-1.4" r="1.1" fill="#fff"/></g></g><path class="hap" d="M-6 2q6-8 12 0" fill="none" stroke="#3b1420" stroke-width="2.2" stroke-linecap="round"/></g>
-    <g transform="translate(76 66)"><g class="lid"><ellipse rx="6.6" ry="7.6" fill="#fff" stroke="#3b1420" stroke-width="1.4"/><g class="pupg"><circle r="3.5" fill="#3b1420"/><circle cx="-1.2" cy="-1.4" r="1.1" fill="#fff"/></g></g><path class="hap" d="M-6 2q6-8 12 0" fill="none" stroke="#3b1420" stroke-width="2.2" stroke-linecap="round"/></g>
-    <path d="M37 54q7-4 13-1" fill="none" stroke="#3b1420" stroke-width="1.8" stroke-linecap="round"/>
-    <path class="br" d="M70 53q6-3 13 1" fill="none" stroke="#3b1420" stroke-width="1.8" stroke-linecap="round"/>
-    <ellipse cx="32" cy="79" rx="5.5" ry="3.2" fill="#e98aa2" opacity=".45"/><ellipse cx="88" cy="79" rx="5.5" ry="3.2" fill="#e98aa2" opacity=".45"/>
-    <path class="m-think" d="M53 84q7 4 13-2" fill="none" stroke="#3b1420" stroke-width="2" stroke-linecap="round"/>
-    <path class="m-happy" d="M50 80q10 12 20 0z" fill="#8a2e47" stroke="#3b1420" stroke-width="1.6" stroke-linejoin="round"/>
-    <path class="m-oops" d="M51 86q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0" fill="none" stroke="#3b1420" stroke-width="1.8" stroke-linecap="round"/>
-    <ellipse class="m-wow" cx="60" cy="84" rx="3.6" ry="4.6" fill="#8a2e47" stroke="#3b1420" stroke-width="1.4"/>
-    <path class="sweat" d="M99 38q5 7 0 10.5q-5-3.5 0-10.5z" fill="#a9d8f2" stroke="#6aa9cc" stroke-width=".6"/>
-    <g class="acc-bow"><path d="M60 97l-12-6v12zM60 97l12-6v12z" fill="#6b1f35" stroke="url(#gold)" stroke-width="1"/><circle cx="60" cy="97" r="3" fill="#8a2e47" stroke="url(#gold)" stroke-width=".8"/></g>
-    <g class="arm al-down"><path d="M15 66q-11 8-8 21"/><circle cx="7.5" cy="89" r="4.8"/></g>
-    <g class="arm ar-down"><path d="M105 66q11 8 8 21"/><circle cx="112.5" cy="89" r="4.8"/></g>
-    <g class="arm ar-cheek"><path d="M105 64C121 70 118 88 99 87"/><circle class="tap" cx="95.5" cy="85.5" r="5"/></g>
-    <g class="arm ar-key"><path d="M105 64Q123 62 121 50"/><circle cx="121" cy="47.5" r="4.8"/></g>
-    <g class="keyw"><g class="key"><path d="M120 42H96M99.5 42v5M104 42v3.6" fill="none" stroke="#3b1420" stroke-width="5" stroke-linecap="round"/><path d="M120 42H96M99.5 42v5M104 42v3.6" fill="none" stroke="#f3d58a" stroke-width="2.4" stroke-linecap="round"/><circle cx="126" cy="42" r="6.5" fill="#f3d58a" stroke="#3b1420" stroke-width="2"/><circle cx="126" cy="42" r="2.2" fill="#fffdf8" stroke="#3b1420" stroke-width=".8"/></g></g>
-    <g class="arm clap cl"><path d="M15 62C3 44 30 18 51 9"/><circle cx="55" cy="8" r="5"/></g>
-    <g class="arm clap cr"><path d="M105 62C117 44 90 18 69 9"/><circle cx="65" cy="8" r="5"/></g>
-  </g>
-  <g class="think">
-    <circle cx="101" cy="24" r="2.6" fill="#fff" stroke="#c29b57"/><circle cx="109" cy="12" r="4" fill="#fff" stroke="#c29b57"/>
-    <ellipse cx="124" cy="-12" rx="19" ry="14.5" fill="#fff" stroke="#c29b57"/>
-    <g fill="#6b1f35"><circle class="dt" cx="116" cy="-12" r="2.4"/><circle class="dt" cx="124" cy="-12" r="2.4"/><circle class="dt" cx="132" cy="-12" r="2.4"/></g>
-  </g>
-</svg>`;
-$$('.mz').forEach(m => m.innerHTML = MASCOT);
-let faceT = 0;
-function face(f, ms){ clearTimeout(faceT); game.dataset.face = f; if (ms) faceT = setTimeout(() => game.dataset.face = 'think', ms) }
-function hearts(n){
-  const m = $('#game .st.on .mascot'); if (!m || reduced) return;
-  const r = m.getBoundingClientRect(); if (!r.width) return;
+/* the sealed envelope: two ribbons and a wax seal, one for each riddle */
+{
+  let wax = '';
+  for (let i = 0; i < 40; i++){ const a = i/40*Math.PI*2, r = 30 + [1.6, -.4, .8, -1, 1.2][i % 5]; wax += (i ? 'L' : 'M') + (Math.cos(a)*r).toFixed(2) + ' ' + (Math.sin(a)*r).toFixed(2) }
+  wax += 'Z';
+  const split = '2 -36 -2 -19 3 -8 -3 2 2 12 -2 22 2 36';
+  const seal = `<path d="${wax}" fill="url(#stone)"/><path d="${wax}" fill="none" stroke="#3d0c1b" stroke-width=".8" opacity=".6"/>
+    <circle r="21.5" fill="none" stroke="#3d0c1b" stroke-width="1.8" opacity=".55"/><circle r="21.5" fill="none" stroke="#e98aa2" stroke-width=".7" opacity=".45" transform="translate(.7 .9)"/>
+    <path d="M0-13L3.2-3.2 13 0 3.2 3.2 0 13-3.2 3.2-13 0-3.2-3.2z" fill="url(#gold)"/><circle r="2.2" fill="#fff3cc"/>
+    <ellipse cx="-11" cy="-14" rx="8" ry="3.6" fill="#fff" opacity=".22" transform="rotate(-35 -11 -14)"/>`;
+  const ribbon = (x, y, w, h, cls) => `<g class="rb ${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#7d2440"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#damask)" opacity=".55"/>` +
+    (w < h ? `<path d="M${x + 2.5} ${y}v${h}M${x + w - 2.5} ${y}v${h}"` : `<path d="M${x} ${y + 2.5}h${w}M${x} ${y + h - 2.5}h${w}"`) + ` stroke="#e9cf93" stroke-width=".9" opacity=".85"/></g>`;
+  benv.querySelector('.bwrap').innerHTML = `<svg class="be" viewBox="-10 -70 340 300">
+    <defs>
+      <clipPath id="cL"><polygon points="-44 -44 2 -44 ${split} 2 44 -44 44"/></clipPath>
+      <clipPath id="cR"><polygon points="44 -44 2 -44 ${split} 2 44 44 44"/></clipPath>
+      <clipPath id="body"><path d="M0 0H320V206Q320 214 312 214H8Q0 214 0 206Z"/></clipPath>
+      <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M0 0H320V206Q320 214 312 214H8Q0 214 0 206Z" fill="url(#liner)"/>
+    <g class="fo"><path d="M0 0H320L174-108Q160-118 146-108Z" fill="url(#liner)" stroke="#c29b57" stroke-width="1.4" stroke-linejoin="round"/></g>
+    <g class="lt">
+      <rect x="22" y="12" width="276" height="190" rx="3" fill="#fffdf8" stroke="#c29b57" stroke-width="1.2"/>
+      <rect x="30" y="20" width="260" height="174" rx="2" fill="url(#damask)" opacity=".5" stroke="#c29b57" stroke-width=".5"/>
+      <use href="#flour" x="95" y="28" width="130" height="14" color="#c29b57"/>
+      <path d="M160 72c-5-5-11-2-9 3l9 8 9-8c2-5-4-8-9-3z" fill="#8a2e47"/>
+    </g>
+    <g clip-path="url(#body)">
+      <path d="M0 0L160 112L320 0V214H0Z" fill="url(#paper)"/><path d="M0 0L160 112L320 0V214H0Z" fill="url(#damask)" opacity=".75"/>
+      <path d="M1 213L140 98M319 213L180 98" stroke="#c29b57" stroke-width="1" opacity=".55"/>
+    </g>
+    <path d="M0 0H320V206Q320 214 312 214H8Q0 214 0 206Z" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+    <g class="fc"><path d="M0 0H320L174 108Q160 118 146 108Z" fill="url(#paper)"/><path d="M0 0H320L174 108Q160 118 146 108Z" fill="url(#damask)" opacity=".75"/>
+      <path d="M0 0H320L174 108Q160 118 146 108Z" fill="none" stroke="url(#gold)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M14 4L160 104 306 4" fill="none" stroke="#c29b57" stroke-width=".6" stroke-dasharray="1 3" opacity=".9"/></g>
+    <g clip-path="url(#body)"><g class="shine"><rect x="-60" y="-10" width="60" height="240" fill="url(#beam)" transform="skewX(-18)"/></g></g>
+    ${ribbon(0, 104, 320, 22, 'rh1')}${ribbon(0, 104, 320, 22, 'rh2')}${ribbon(149, 0, 22, 214, 'rv1')}${ribbon(149, 0, 22, 214, 'rv2')}
+    <g transform="translate(160 115)">
+      <circle class="flash" r="44" fill="#fff3cc"/>
+      <circle class="sring" r="34" fill="none" stroke="#e9cf93" stroke-width="1.6"/>
+      <g class="sg">
+        <g class="half sL"><g clip-path="url(#cL)">${seal}</g></g>
+        <g class="half sR"><g clip-path="url(#cR)">${seal}</g></g>
+        <path class="ck" d="M2-30L-2-19 3-8"/><path class="ck" d="M3-8L-3 2 2 12"/><path class="ck" d="M2 12L-2 22 2 30"/><path class="ck" d="M-3 2L-13 6-20 3M3-8L12-12 19-9"/>
+      </g>
+    </g>
+  </svg>`;
+  /* each ribbon is drawn whole, then clipped into the two halves that slide apart */
+  const svg = benv.querySelector('svg'), defs = svg.querySelector('defs');
+  defs.insertAdjacentHTML('beforeend', '<clipPath id="kV1"><rect x="140" y="-10" width="40" height="117"/></clipPath><clipPath id="kV2"><rect x="140" y="107" width="40" height="120"/></clipPath><clipPath id="kH1"><rect x="-10" y="95" width="170" height="40"/></clipPath><clipPath id="kH2"><rect x="160" y="95" width="170" height="40"/></clipPath>');
+  [['rv1', 'kV1'], ['rv2', 'kV2'], ['rh1', 'kH1'], ['rh2', 'kH2']].forEach(([c, k]) => svg.querySelector('.' + c).setAttribute('clip-path', `url(#${k})`));
+}
+const cracks = $$('#benv .ck');
+
+/* little gold sparks: from the envelope (or another element) */
+function hearts(n, glyph, from, down){
+  const el = from || $('#benv svg'); if (!el || reduced) return;
+  const r = el.getBoundingClientRect(); if (!r.width) return;
+  const cy = from ? r.top + r.height*.5 : r.top + r.height*.62;
   for (let i = 0; i < n; i++){
-    const h = document.createElement('span'); h.className = 'heart'; h.textContent = '♡';
-    h.style.left = (r.left + r.width*(.25 + Math.random()*.4)) + 'px'; h.style.top = (r.top + r.height*.35) + 'px';
-    h.style.setProperty('--hx', (Math.random()*90 - 45).toFixed(0) + 'px'); h.style.animationDelay = (i*.12) + 's';
-    if (i % 2) h.style.color = 'var(--gold)';
+    const h = document.createElement('span'); h.className = 'heart'; h.textContent = glyph || (i % 3 ? '✦' : '♡');
+    h.style.left = (r.left + r.width*(.5 + (Math.random() - .5)*(from ? .8 : .3))) + 'px'; h.style.top = cy + 'px';
+    h.style.setProperty('--hx', (Math.random()*160 - 80).toFixed(0) + 'px');
+    h.style.setProperty('--hy', (down ? 40 + Math.random()*60 : -(70 + Math.random()*80)).toFixed(0) + 'px');
+    h.style.fontSize = (14 + Math.random()*12).toFixed(0) + 'px'; h.style.animationDelay = (i*.06) + 's';
+    if (i % 2) h.style.color = '#fff3dc';
     document.body.appendChild(h); setTimeout(() => h.remove(), 2600);
   }
 }
+const nudge = c => { benv.classList.remove(c); void benv.offsetWidth; benv.classList.add(c) };
 
-/* drifting hearts and sparkles behind the riddles */
+/* drifting sparkles behind everything */
 if (!reduced){
-  const d = $('#drift'), shapes = ['♡', '✦', 'r', '♡', '✧', 'r'];
+  const d = $('#drift'), shapes = ['✦', '♡', 'r', '✧', '✦', 'r'];
   for (let i = 0; i < 16; i++){
     const s = shapes[i % shapes.length], el = document.createElement('i');
     if (s === 'r') el.className = 'r'; else el.textContent = s;
     el.style.left = (Math.random()*96) + '%';
-    el.style.fontSize = (12 + Math.random()*14) + 'px';
-    el.style.color = i % 3 ? 'var(--gold)' : 'var(--wine2)';
-    el.style.setProperty('--op', (.22 + Math.random()*.25).toFixed(2));
+    el.style.fontSize = (10 + Math.random()*12) + 'px';
+    el.style.setProperty('--op', (.15 + Math.random()*.25).toFixed(2));
     el.style.setProperty('--sx', (Math.random()*60 - 30).toFixed(0) + 'px');
-    el.style.animationDuration = (14 + Math.random()*12) + 's';
-    el.style.animationDelay = (-Math.random()*24) + 's';
+    el.style.animationDuration = (16 + Math.random()*12) + 's';
+    el.style.animationDelay = (-Math.random()*26) + 's';
     d.appendChild(el);
   }
 }
@@ -917,50 +908,44 @@ if (!reduced){
 function go(s){
   const i = ORDER.indexOf(s);
   $$('#game .st').forEach(el => { const j = ORDER.indexOf(el.dataset.s); el.classList.toggle('on', j === i); el.classList.toggle('past', j < i) });
-  game.dataset.s = s; game.scrollLeft = game.scrollTop = 0; face(s === 'scratch' ? 'wow' : 'think');
-  $$('.g-top i').forEach((d, k) => d.classList.toggle('on', k < i));
+  game.dataset.s = s; game.scrollLeft = game.scrollTop = 0;
   if (s === 'scratch'){ requestAnimationFrame(paintScratch); Zag.play() }     /* the song starts with the scratch card */
-  if (s === 'q1') (function glow(){ if (game.dataset.s !== 'q1') return; if (game.dataset.face === 'think') hearts(2); setTimeout(glow, 2400) })();
+  if (s === 'q1') (function glow(){ if (game.dataset.s !== 'q1' || $('.choices[data-q=q1]').classList.contains('done')) return; hearts(2, '♡'); setTimeout(glow, 2200) })();
 }
 const say = (st, msg) => { const p = $(`.st[data-s=${st}] .say`); if (!p) return; p.textContent = msg || ''; p.classList.remove('pop'); void p.offsetWidth; if (msg) p.classList.add('pop') };
 $('#start').addEventListener('click', () => { Zag.prime(); go('q1') });
 $$('[data-skip]').forEach(b => b.addEventListener('click', () => { Zag.play(); go('env') }));   /* skipping the riddles: the song starts now */
 
-/* riddles 1 and 2: tap an answer card */
+/* riddles 1 and 2: each right answer unties one ribbon */
 $$('.choices').forEach(box => {
-  const step = box.dataset.q, next = step === 'q1' ? 'q2' : 'q3';
+  const step = box.dataset.q, n = step === 'q1' ? 0 : 1, next = step === 'q1' ? 'q2' : 'q3';
   box.querySelectorAll('.ch').forEach(b => b.addEventListener('click', () => {
     if (box.classList.contains('done')) return;
     if (b.hasAttribute('data-ok')){
-      box.classList.add('done'); b.classList.add('yes'); face('happy'); hearts(6);
+      box.classList.add('done'); b.classList.add('yes');
+      benv.classList.add('u' + (n + 1)); $$('.prog i')[n].classList.add('on'); hearts(10, '✦');
       say(step, T()[step + 'ok']);
-      setTimeout(() => go(next), 2600);
+      setTimeout(() => go(next), 1900);
     } else {
       b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
-      say(step, T().no[+b.dataset.no]); face('oops', 1500);
+      say(step, T().no); nudge('nope');
     }
   }));
 });
 
-/* riddle 3: catch the hearts, then the envelope unlocks itself with its key */
-const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.2 1.7-1.9 3.2-3.2 5.4-3.2C21 4.5 23.1 8 21.6 11.6 19.5 16.4 12 21 12 21z" fill="#8a2e47" stroke="#e9cf93" stroke-width="1.2"/><ellipse cx="8" cy="9" rx="2.2" ry="1.4" fill="#fff" opacity=".45" transform="rotate(-30 8 9)"/></svg>';
-let got = 0, unlocked = false;
-function setupHearts(){
-  $('#hz').innerHTML = `<button class="bh" type="button" aria-label="♡">${HEART}<b><span class="en">Tap</span><span class="ar">دوسوا</span></b></button>`;
-  const b = $('#hz .bh');
-  b.addEventListener('click', () => {
-    if (unlocked) return;
-    got++; b.style.setProperty('--g', (1 + got*.07).toFixed(2));
-    b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap');
-    $$('#hcount i').forEach((d, k) => d.classList.toggle('on', k < got));
-    if (got < 5){ say('q3', T().more(5 - got)); face('happy', 700); return }
-    unlocked = true; b.classList.add('full'); say('q3', ''); face('wow');
-    $('.st[data-s=q3]').classList.add('unlock');
-    setTimeout(() => { say('q3', T().q3ok); face('happy'); hearts(8) }, 3300);
-    setTimeout(() => go('scratch'), 5800);
-  });
-}
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+/* riddle 3: tap the wax seal five times; it cracks, breaks, and the letter rises */
+let got = 0, broke = false;
+$('#sealBtn').addEventListener('click', () => {
+  if (broke || game.dataset.s !== 'q3') return;
+  got++; nudge('tap'); hearts(3, '✦');
+  try { navigator.vibrate && navigator.vibrate(got < 5 ? 15 : [20, 40, 30]) } catch(e){}
+  $$('#hcount i').forEach((d, k) => d.classList.toggle('on', k < got));
+  if (got < 5){ cracks[got - 1].classList.add('on'); say('q3', T().more(5 - got)); return }
+  broke = true; benv.classList.add('broken'); $$('.prog i')[2].classList.add('on');
+  hearts(10, '✦', null, true); say('q3', T().q3ok);
+  setTimeout(() => { benv.classList.add('open'); game.classList.add('opening'); hearts(12) }, 650);
+  setTimeout(() => go('scratch'), 3300);
+});
 
 /* the scratch card */
 const scr = $('#scr'), scv = $('#scv'), sx = scv.getContext('2d');
@@ -993,7 +978,7 @@ function cleared(){
   return n/t;
 }
 function scratchDone(){
-  if (scratched) return; scratched = true; scr.classList.add('done'); face('happy'); hearts(8);
+  if (scratched) return; scratched = true; scr.classList.add('done'); hearts(12, null, scr);
   setTimeout(() => go('env'), 2800);
 }
 scv.addEventListener('pointerdown', e => { Zag.resume(); if (scratched) return; drawing = true; last = null; try { scv.setPointerCapture(e.pointerId) } catch(err){} scratchAt(e) });
@@ -1176,7 +1161,7 @@ $('#copy').addEventListener('click', async () => {
 /* ---------- boot ---------- */
 const saved = store.get('ab-lang'), hash = location.hash.slice(1);
 setLang(hash === 'ar' || hash === 'en' ? hash : saved || CONFIG.defaultLang);
-setupHearts(); loop();
+loop();
 /* the two small buttons at the end: start over from the riddles, or from the envelope */
 const again = (() => { try { const v = sessionStorage.getItem('ab-again'); sessionStorage.removeItem('ab-again'); return v } catch(e){ return null } })();
 go(again === 'env' ? 'env' : 'intro'); if (again) scrollTo(0, 0);
