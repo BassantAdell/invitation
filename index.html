@@ -350,9 +350,11 @@ html[lang=ar] .names .amp{margin-bottom:-.2em}
 .dline i:last-child{background:linear-gradient(90deg,var(--goldL),transparent)}
 .tag{font:italic 400 clamp(17px,2.2vw,21px) var(--dsp);color:#f0d9d3;margin-top:16px}
 html[lang=ar] .tag{font:400 clamp(19px,2.6vw,23px) var(--ar)}
-.cue{position:absolute;bottom:max(34px,calc(env(safe-area-inset-bottom) + 22px));left:50%;margin-left:-.5px;width:1px;height:48px;background:rgba(255,255,255,.2);overflow:hidden}
-.cue::after{content:'';position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--goldL);animation:drip 2.4s var(--o) infinite}
-@keyframes drip{to{top:110%}}
+.cue{position:absolute;bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));left:0;right:0;margin:auto;width:max-content;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px 4px;border-radius:99px;border:1px solid rgba(233,207,147,.45);background:rgba(40,0,15,.25);color:var(--goldL);text-decoration:none;font:500 13px var(--dsp);letter-spacing:.14em;text-transform:uppercase}
+html[lang=ar] .cue{font:600 17px var(--ar);letter-spacing:0}
+.cue svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:cuebob 1.6s ease-in-out infinite}
+@keyframes cuebob{50%{transform:translateY(7px)}}
+html.scrolled .cue{opacity:0!important;pointer-events:none}
 
 .invite{padding:clamp(70px,12vh,130px) var(--gut);display:grid;place-items:center}
 .card{position:relative;width:min(100%,640px);background:#fffdf9;border-radius:2px;padding:clamp(58px,10vw,86px) clamp(26px,7vw,70px) clamp(50px,8vw,72px);text-align:center;box-shadow:0 40px 80px -40px rgba(107,31,53,.45),0 12px 30px -18px rgba(107,31,53,.25)}
@@ -638,7 +640,7 @@ html[lang=ar] .again button{font:500 15px var(--ark)}
     <svg class="orn-h" viewBox="0 0 320 34" aria-hidden="true"><use href="#flour"/></svg>
     <p class="dline" dir="ltr"><i></i><span>07 · 07 · 2027</span><i></i></p>
     <p class="tag"><span class="en">Wednesday · seven in the evening · Zahabia Hall</span><span class="ar">الأربعاء · السابعة مساءً · قاعة ذهبية</span></p>
-    <div class="cue" aria-hidden="true"></div>
+    <a class="cue" href="#invitation"><span class="en">Scroll down for the invitation</span><span class="ar">انزلوا تحت.. الدعوة كاملة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
   </section>
 
   <section class="pg invite damask" id="invitation" aria-label="The invitation · الدعوة">
@@ -1187,10 +1189,12 @@ function onScroll(){
     ticking = false;
     const h = root.scrollHeight - innerHeight;
     bar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY/h).toFixed(4) : 0);
+    root.classList.toggle('scrolled', scrollY > 60);
     root.classList.toggle('dark-ctl', root.classList.contains('opened') && velvets.some(v => { const r = v.getBoundingClientRect(); return r.top <= 40 && r.bottom >= 40 }));
   });
 }
 addEventListener('scroll', onScroll, {passive:true});
+$('.cue').addEventListener('click', e => { e.preventDefault(); $('#invitation').scrollIntoView({behavior:'smooth'}) });
 
 /* ---------- countdown: rolling digits ---------- */
 function reels(el, n){
